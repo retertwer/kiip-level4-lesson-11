@@ -1,751 +1,1165 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KIIP Level 4 - Lesson 11 Mock Test</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', 'Kantumruy Pro', sans-serif;
-            background-color: #0A0E1A;
-            color: white;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIIP Level 4 Lesson 11 - 교육 제도</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --bg:#0A0E1A;
+      --card:#161B2E;
+      --primary:#FFC107;
+      --correct:#10B981;
+      --incorrect:#EF4444;
+      --muted:#94A3B8;
+    }
+    html,body{background:var(--bg);color:#fff}
+    body{font-family:"Noto Sans Khmer","Noto Sans KR",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .card{background:var(--card)}
+    .btn-primary{background:var(--primary);color:#111827;font-weight:700}
+    .btn-primary:hover{filter:brightness(1.05)}
+    .btn-secondary{background:#1f2942;color:#fff;border:1px solid #334155}
+    .btn-secondary:hover{background:#25314f}
+    .option-btn{border:1px solid #334155;background:#111827;transition:all .2s ease}
+    .option-btn:hover{border-color:#64748b;background:#172033}
+    .option-btn.correct{background:rgba(16,185,129,.16);border-color:var(--correct)}
+    .option-btn.incorrect{background:rgba(239,68,68,.16);border-color:var(--incorrect)}
+    .muted{color:var(--muted)}
+    .hidden-el{display:none}
+    .progress-bar{height:10px;background:#1e293b;border-radius:9999px;overflow:hidden}
+    .progress-fill{height:100%;background:var(--primary);width:0%}
+    .speaker-btn,.mini-btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid #475569;background:#0f172a;color:#fff;border-radius:9999px;
+      padding:.35rem .6rem;font-size:.9rem
+    }
+    .speaker-btn:hover,.mini-btn:hover{background:#1e293b}
+    .reading-box{background:#0f172a;border:1px solid #334155}
+    .badge{background:#1e293b;border:1px solid #334155}
+    .review-item{border:1px solid #334155}
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
-
-    <header class="bg-[#161B2E] border-b border-gray-800 px-4 py-3 sticky top-0 z-50 shadow-md">
-        <div class="max-w-xl mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <span class="text-2xl">🎓</span>
-                <div>
-                    <h1 class="text-sm font-bold text-[#FFC107]">KIIP កម្រិត 4 - មេរៀនទី 11</h1>
-                    <p class="text-xs text-[#94A3B8]">제11과 교육 제도 (ប្រព័ន្ធអប់រំ)</p>
-                </div>
-            </div>
-            <div id="progress-badge" class="bg-[#0A0E1A] text-xs font-semibold px-3 py-1.5 rounded-full border border-gray-700 text-gray-300">
-                សំណួរ: <span id="current-q-num" class="text-[#FFC107]">1</span>/30
-            </div>
+<body class="min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-6">
+    <header class="card rounded-2xl p-5 shadow-lg mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p class="text-sm muted">KIIP LEVEL 4</p>
+          <h1 class="text-2xl md:text-3xl font-bold text-yellow-400">Lesson 11 - 교육 제도</h1>
+          <p class="mt-2 muted">ពាក្យសព្ទ page 155 · វេយ្យាករណ៍: -조차, -기 마련이다 · ការអាន: 언어생활 · វប្បធម៌: 평생 교육</p>
         </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="badge px-3 py-2 rounded-full text-sm">30 Questions</span>
+          <span class="badge px-3 py-2 rounded-full text-sm">Korean Only First</span>
+          <span class="badge px-3 py-2 rounded-full text-sm">TTS + Fallback</span>
+        </div>
+      </div>
     </header>
 
-    <main class="flex-grow p-4 flex flex-col justify-start items-center w-full max-w-xl mx-auto">
-        
-        <div class="w-full bg-gray-800 h-2 rounded-full mb-4 overflow-hidden">
-            <div id="progress-bar" class="bg-[#FFC107] h-full w-0 transition-all duration-300"></div>
+    <section id="startScreen" class="card rounded-2xl p-6 shadow-lg">
+      <h2 class="text-xl font-bold mb-3 text-yellow-400">សេចក្តីណែនាំ</h2>
+      <ul class="list-disc pl-6 space-y-2 muted">
+        <li>ដំបូងអ្នកនឹងឃើញតែអត្ថបទកូរ៉េ ដើម្បីសាកល្បងការយល់អត្ថន័យដោយខ្លួនឯង។</li>
+        <li>បន្ទាប់ពីឆ្លើយរួច ការបកប្រែខ្មែរ របៀបអាន និងការពន្យល់លម្អិតនឹងបង្ហាញដោយស្វ័យប្រវត្តិ។</li>
+        <li>ប៊ូតុងជំនួយមាន 3: បកប្រែសំណួរ, កាត់ 50/50, បកប្រែចម្លើយ។</li>
+        <li>ប៊ូតុង 🔊 ប្រើ window.smartSpeak(text, lang) ដើម្បីអានកូរ៉េ និង ខ្មែរ។</li>
+        <li>កូដនេះបានរៀបចំជាឯកសារ index.html តែមួយ និងរក្សាលំហូរ Start → Render → Check → Next → Show Result។</li>
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button onclick="quizManager.start()" class="btn-primary px-6 py-3 rounded-xl">ចាប់ផ្ដើមតេស្ត</button>
+        <button onclick="window.smartSpeak('교육 제도. 기출 형식 모의고사를 시작합니다.', 'ko-KR')" class="speaker-btn">🔊 한국어</button>
+        <button onclick="window.smartSpeak('តេស្តសាកល្បង មេរៀនទី ១១ អំពីប្រព័ន្ធអប់រំ ចាប់ផ្តើមហើយ។', 'km-KH')" class="speaker-btn">🔊 ខ្មែរ</button>
+      </div>
+    </section>
+
+    <main id="quizScreen" class="hidden-el">
+      <section class="card rounded-2xl p-5 shadow-lg mb-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
+          <div>
+            <div class="text-sm muted">Lesson Auto Link: <span id="lessonPath" class="text-yellow-400"></span></div>
+            <div class="text-sm muted">Section: <span id="sectionLabel" class="text-white"></span></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge px-3 py-2 rounded-full text-sm">Q <span id="currentNumber">1</span> / <span id="totalNumber">30</span></span>
+            <span class="badge px-3 py-2 rounded-full text-sm">Score: <span id="scoreDisplay" class="text-yellow-400 font-bold">0</span></span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="card rounded-2xl p-6 shadow-lg">
+        <div id="readingPassageWrap" class="hidden-el mb-5"></div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex-1">
+            <h2 id="questionText" class="text-xl font-bold leading-relaxed"></h2>
+            <p id="questionRomanized" class="muted mt-2 hidden-el"></p>
+            <p id="questionKhmer" class="muted mt-2 hidden-el"></p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button id="speakQuestionKo" class="speaker-btn" title="Speak Korean">🔊 KO</button>
+            <button id="speakQuestionKm" class="speaker-btn" title="Speak Khmer">🔊 KM</button>
+          </div>
         </div>
 
-        <div class="w-full grid grid-cols-3 gap-2 mb-4">
-            <button id="powerup-trans-q" onclick="quizManager.usePowerUp('transQ')" class="bg-[#161B2E] border border-gray-700 hover:border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 transition text-gray-300">
-                <span>🔍 បកប្រែសំណួរ</span>
-            </button>
-            <button id="powerup-5050" onclick="quizManager.usePowerUp('5050')" class="bg-[#161B2E] border border-gray-700 hover:border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 transition text-gray-300">
-                <span>🌓 កាត់ ៥០/៥០</span>
-            </button>
-            <button id="powerup-trans-choices" onclick="quizManager.usePowerUp('transChoices')" class="bg-[#161B2E] border border-gray-700 hover:border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 transition text-gray-300">
-                <span>📝 បកប្រែជម្រើស</span>
-            </button>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <button id="hintQuestionBtn" class="btn-secondary px-4 py-2 rounded-xl">បកប្រែសំណួរ</button>
+          <button id="hint5050Btn" class="btn-secondary px-4 py-2 rounded-xl">កាត់ 50/50</button>
+          <button id="hintAnswersBtn" class="btn-secondary px-4 py-2 rounded-xl">បកប្រែចម្លើយ</button>
         </div>
 
-        <div class="w-full bg-[#161B2E] p-5 rounded-2xl border border-gray-800 shadow-xl space-y-4 relative">
-            <div class="flex justify-between items-center">
-                <span id="question-section" class="text-[10px] uppercase font-bold tracking-wider bg-blue-900/40 text-blue-400 px-2.5 py-1 rounded-md">
-                    ពាក្យសព្ទ និងវេយ្យាករណ៍
-                </span>
-                
-                <button id="tts-btn" onclick="quizManager.toggleTTS()" class="w-9 h-9 rounded-full bg-[#0A0E1A] border border-gray-750 flex items-center justify-center hover:scale-105 active:scale-95 transition">
-                    <span id="tts-icon" class="text-base text-[#FFC107]">🔈</span>
-                </button>
-            </div>
+        <div id="optionsContainer" class="mt-6 grid grid-cols-1 gap-3"></div>
 
-            <div class="space-y-2">
-                <p id="question-kr" class="text-lg font-medium leading-relaxed text-white">
-                    Loading Question...
-                </p>
-                <p id="question-kh" class="text-sm text-[#94A3B8] hidden border-t border-gray-800/60 pt-2 font-light">
-                    សំណួរបកប្រែខ្មែរ...
-                </p>
-            </div>
-
-            <div id="choices-container" class="space-y-2.5 pt-2">
-                </div>
-
-            <div id="feedback-panel" class="hidden bg-[#0A0E1A] border border-gray-800 p-4 rounded-xl space-y-3 animation-fade">
-                <div class="flex items-center space-x-2">
-                    <span id="feedback-icon" class="text-xl"></span>
-                    <h3 id="feedback-title" class="text-sm font-bold"></h3>
-                </div>
-                <div class="text-xs space-y-2 text-[#94A3B8] leading-relaxed">
-                    <p class="text-white"><strong class="text-[#FFC107]">របៀបអាន៖</strong> <span id="explain-reading"></span></p>
-                    <p><strong class="text-gray-300">ការបកប្រែ៖</strong> <span id="explain-translation"></span></p>
-                    <p id="explain-vocab-box" class="bg-[#161B2E] p-2.5 rounded-lg border border-gray-800 text-[11px] text-gray-300 block">
-                        </p>
-                </div>
-            </div>
+        <div id="explanationWrap" class="mt-6 hidden-el">
+          <div class="rounded-2xl p-4 reading-box">
+            <h3 class="font-bold text-yellow-400 mb-2">ការពន្យល់ និងចំណាំ</h3>
+            <p id="resultStatus" class="font-semibold mb-2"></p>
+            <p id="explanationKo" class="leading-relaxed"></p>
+            <p id="explanationKm" class="muted mt-3 leading-relaxed"></p>
+            <div id="vocabBreakdown" class="mt-4 space-y-2"></div>
+          </div>
         </div>
 
-        <button id="action-btn" onclick="quizManager.handleAction()" class="w-full mt-4 bg-[#FFC107] text-[#0A0E1A] font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-yellow-600/10 hover:bg-yellow-400 active:scale-[0.99] transition flex items-center justify-center space-x-2">
-            <span>ពិនិត្យចម្លើយ</span>
-        </button>
-
+        <div class="mt-6 flex justify-between">
+          <button id="checkBtn" class="btn-primary px-6 py-3 rounded-xl">ពិនិត្យចម្លើយ</button>
+          <button id="nextBtn" class="btn-secondary px-6 py-3 rounded-xl hidden-el">សំណួរបន្ទាប់</button>
+        </div>
+      </section>
     </main>
 
-    <div id="results-screen" class="hidden fixed inset-0 bg-[#0A0E1A] z-50 overflow-y-auto p-4 flex flex-col justify-between">
-        <div class="max-w-xl mx-auto w-full space-y-6 pt-8 text-center">
-            <span class="text-6xl block">🎉</span>
-            <h2 class="text-2xl font-bold text-white">លទ្ធផលនៃការធ្វើតេស្តសាកល្បង</h2>
-            <p class="text-xs text-[#94A3B8]">មេរៀនទី 11 교육 제도 (ប្រព័ន្ធអប់រំ)</p>
-            
-            <div class="w-36 h-36 rounded-full border-4 border-[#FFC107] mx-auto flex flex-col items-center justify-center bg-[#161B2E]">
-                <span id="final-score" class="text-4xl font-extrabold text-white">0</span>
-                <span class="text-xs text-[#94A3B8] mt-1">ពិន្ទុសរុប</span>
+    <section id="resultScreen" class="hidden-el card rounded-2xl p-6 shadow-lg mt-6">
+      <h2 class="text-2xl font-bold text-yellow-400 mb-3">លទ្ធផលចុងក្រោយ</h2>
+      <p class="text-lg">ពិន្ទុរបស់អ្នក: <span id="finalScore" class="font-bold text-yellow-400"></span> / 30</p>
+      <p id="finalMessage" class="muted mt-2"></p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button onclick="quizManager.review()" class="btn-primary px-5 py-3 rounded-xl">ឆែកមើលចម្លើយឡើងវិញ</button>
+        <button onclick="quizManager.restart()" class="btn-secondary px-5 py-3 rounded-xl">ចាប់ផ្ដើមម្តងទៀត</button>
+        <button onclick="window.smartSpeak(document.getElementById('finalMessage').innerText, 'km-KH')" class="speaker-btn">🔊 ខ្មែរ</button>
+      </div>
+      <div id="reviewContainer" class="mt-6 space-y-4 hidden-el"></div>
+    </section>
+  </div>
+
+  <script>
+    (function(){
+      const GOOGLE_TTS_BASE = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob";
+      let currentAudio = null;
+      let currentUtterance = null;
+
+      function stopAllSpeech() {
+        try {
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentAudio = null;
+          }
+        } catch(e){}
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+          currentUtterance = null;
+        } catch(e){}
+      }
+
+      function fallbackSpeak(text, lang='ko-KR') {
+        if (!('speechSynthesis' in window)) return;
+        stopAllSpeech();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = 0.95;
+        utter.pitch = 1;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const found = voices.find(v => (v.lang || '').toLowerCase().startsWith(lang.toLowerCase().split('-')[0]));
+        if (found) utter.voice = found;
+        currentUtterance = utter;
+        window.speechSynthesis.speak(utter);
+      }
+
+      window.smartSpeak = function(text, lang='ko-KR') {
+        const map = { 'ko-KR':'ko', 'km-KH':'km' };
+        const tl = map[lang] || 'ko';
+        if ((currentAudio && !currentAudio.paused) || ('speechSynthesis' in window && window.speechSynthesis.speaking)) {
+          stopAllSpeech();
+          return;
+        }
+        const url = GOOGLE_TTS_BASE + "&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(text);
+        try {
+          currentAudio = new Audio(url);
+          currentAudio.crossOrigin = "anonymous";
+          currentAudio.play().catch(() => fallbackSpeak(text, lang));
+          currentAudio.onerror = () => fallbackSpeak(text, lang);
+          currentAudio.onended = () => { currentAudio = null; };
+        } catch(e) {
+          fallbackSpeak(text, lang);
+        }
+      };
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = function(){ window.speechSynthesis.getVoices(); };
+      }
+    })();
+
+    const quizData = [
+      {
+        id: 1,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "그 아이는 너무 긴장해서 자기 이름_____ 쓰지 못했다.",
+        questionKm: "ក្មេងនោះភ័យខ្លាំងពេក ដល់ថ្នាក់សូម្បីតែឈ្មោះខ្លួនឯងក៏សរសេរមិនបាន។",
+        romanized: "Geu aineun neomu ginjanghaeseo jagi ireum-_____ sseuji mothaetda.",
+        answer: 1,
+        options: [
+          { ko: "마저", km: "សូម្បីតែ/ទាំងអស់" },
+          { ko: "조차", km: "សូម្បីតែ" },
+          { ko: "마다", km: "រាល់" },
+          { ko: "부터", km: "ចាប់ពី" }
+        ],
+        explanationKo: "-조차는 '심지어 그것까지'의 뜻으로, 부정적인 상황에서 많이 쓴다.",
+        explanationKm: "-조차 មានន័យថា 'សូម្បីតែរហូតដល់វានោះ' ហើយប្រើញឹកញាប់នៅក្នុងស្ថានភាពអវិជ្ជមាន។",
+        vocab: [
+          ["긴장하다", "ភ័យ / តានតឹង"],
+          ["이름", "ឈ្មោះ"],
+          ["쓰다", "សរសេរ"]
+        ]
+      },
+      {
+        id: 2,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "새로운 제도가 시행되면 처음에는 불편함이 생기기 _____.",
+        questionKm: "នៅពេលអនុវត្តប្រព័ន្ធថ្មី ដំបូងៗតែងតែមានភាពមិនស្រួល។",
+        romanized: "Saeroun jedoga sihaengdoemyeon cheoeumeneun bulpyeonhami saenggigi _____.",
+        answer: 2,
+        options: [
+          { ko: "싶다", km: "ចង់" },
+          { ko: "때문이다", km: "ដោយសារ" },
+          { ko: "마련이다", km: "តែងតែជា ធម្មតា" },
+          { ko: "바쁘다", km: "រវល់" }
+        ],
+        explanationKo: "-기 마련이다는 일반적으로 그럴 수밖에 없음을 나타낸다.",
+        explanationKm: "-기 마련이다 បង្ហាញថា ជាធម្មតា ឬជៀសមិនផុតទេថាវានឹងកើតឡើង។",
+        vocab: [
+          ["제도", "ប្រព័ន្ធ / របប"],
+          ["시행되다", "ត្រូវបានអនុវត្ត"],
+          ["불편함", "ភាពមិនស្រួល"]
+        ]
+      },
+      {
+        id: 3,
+        section: "Vocabulary & Grammar",
+        type: "vocab",
+        question: "다음 중 '교육 제도'와 가장 관련이 깊은 것은 무엇입니까?",
+        questionKm: "ក្នុងចំណោមខាងក្រោម តើមួយណាពាក់ព័ន្ធបំផុតជាមួយ 'ប្រព័ន្ធអប់រំ'?",
+        romanized: "Daeum jung 'gyoyuk jedo'wa gajang gwanryeoni gipeun geoseun mueosimnikka?",
+        answer: 0,
+        options: [
+          { ko: "입시", km: "ការប្រឡងចូលរៀន" },
+          { ko: "날씨", km: "អាកាសធាតុ" },
+          { ko: "시장", km: "ផ្សារ" },
+          { ko: "여행지", km: "កន្លែងទេសចរណ៍" }
+        ],
+        explanationKo: "교육 제도와 직접 관련된 어휘는 입시, 학제, 의무 교육 등이 있다.",
+        explanationKm: "ពាក្យដែលពាក់ព័ន្ធផ្ទាល់នឹងប្រព័ន្ធអប់រំ មានដូចជា ការប្រឡងចូលរៀន រចនាសម្ព័ន្ធការសិក្សា និងការអប់រំកាតព្វកិច្ច។",
+        vocab: [
+          ["입시", "ការប្រឡងចូល"],
+          ["학제", "រចនាសម្ព័ន្ធថ្នាក់សិក្សា"],
+          ["의무 교육", "ការអប់រំកាតព្វកិច្ច"]
+        ]
+      },
+      {
+        id: 4,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "형편이 어려워서 교과서_____ 제대로 사지 못하는 학생도 있다.",
+        questionKm: "ដោយសារស្ថានភាពលំបាក មានសិស្សខ្លះសូម្បីតែសៀវភៅសិក្សាក៏ទិញមិនបានត្រឹមត្រូវ។",
+        romanized: "Hyeongpyeoni eoryeowoseo gyogwaseo_____ jedaero saji mothaneun haksaengdo itda.",
+        answer: 1,
+        options: [
+          { ko: "까지", km: "ដល់" },
+          { ko: "조차", km: "សូម្បីតែ" },
+          { ko: "보다", km: "ជាង" },
+          { ko: "마다", km: "រាល់" }
+        ],
+        explanationKo: "가장 기본적인 것조차 못하는 상황을 강조한다.",
+        explanationKm: "វាបញ្ជាក់សភាពដែលសូម្បីតែអ្វីមូលដ្ឋានបំផុតក៏មិនអាចធ្វើបាន។",
+        vocab: [
+          ["형편", "ស្ថានភាពជីវភាព"],
+          ["교과서", "សៀវភៅសិក្សា"],
+          ["제대로", "ត្រឹមត្រូវ / សមរម្យ"]
+        ]
+      },
+      {
+        id: 5,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "학생이라면 시험 기간에 긴장하기 _____.",
+        questionKm: "បើជាសិស្ស វាជារឿងធម្មតាដែលតានតឹងក្នុងអំឡុងពេលប្រឡង។",
+        romanized: "Haksaengiramyeon siheom gigane ginjanghagi _____.",
+        answer: 3,
+        options: [
+          { ko: "바라다", km: "ប្រាថ្នា" },
+          { ko: "좋아하다", km: "ចូលចិត្ត" },
+          { ko: "쉽다", km: "ងាយ" },
+          { ko: "마련이다", km: "តែងតែជា ធម្មតា" }
+        ],
+        explanationKo: "시험 앞에서 긴장하는 것은 자연스러운 일이다.",
+        explanationKm: "ការតានតឹងមុនប្រឡង គឺជារឿងធម្មជាតិ។",
+        vocab: [
+          ["시험 기간", "អំឡុងពេលប្រឡង"],
+          ["긴장하다", "តានតឹង"],
+          ["자연스럽다", "ធម្មជាតិ"]
+        ]
+      },
+      {
+        id: 6,
+        section: "Vocabulary & Grammar",
+        type: "vocab",
+        question: "'의무 교육'과 뜻이 가장 가까운 것은 무엇입니까?",
+        questionKm: "តើមួយណាមានន័យជិតស្និទ្ធបំផុតជាមួយ 'ការអប់រំកាតព្វកិច្ច'?",
+        romanized: "'Uimu gyoyuk'gwa tteusi gajang gakkaun geoseun mueosimnikka?",
+        answer: 2,
+        options: [
+          { ko: "선택 교육", km: "ការអប់រំជាជម្រើស" },
+          { ko: "특별 활동", km: "សកម្មភាពពិសេស" },
+          { ko: "반드시 받아야 하는 교육", km: "ការអប់រំដែលត្រូវតែទទួល" },
+          { ko: "해외 연수", km: "ការបណ្តុះបណ្តាលក្រៅប្រទេស" }
+        ],
+        explanationKo: "의무 교육은 법적으로 반드시 받아야 하는 교육이다.",
+        explanationKm: "ការអប់រំកាតព្វកិច្ច គឺជាការអប់រំដែលត្រូវទទួលតាមច្បាប់។",
+        vocab: [
+          ["반드시", "ចាំបាច់ / ត្រូវតែ"],
+          ["받다", "ទទួល"],
+          ["법적으로", "តាមផ្លូវច្បាប់"]
+        ]
+      },
+      {
+        id: 7,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "요즘은 나이가 많아도 새롭게 공부를 시작하는 사람이 늘어나기 _____.",
+        questionKm: "សព្វថ្ងៃ ទោះអាយុច្រើនក៏ដោយ ក៏មនុស្សដែលចាប់ផ្តើមរៀនថ្មីកាន់តែកើនឡើងជាធម្មតា។",
+        romanized: "Yojeumeun naiga manado saeropge gongbureul sijakaneun sarami neureonagi _____.",
+        answer: 0,
+        options: [
+          { ko: "마련이다", km: "តែងតែជា ធម្មតា" },
+          { ko: "조차", km: "សូម្បីតែ" },
+          { ko: "만큼", km: "ប៉ុន្មាន" },
+          { ko: "거나", km: "ឬ" }
+        ],
+        explanationKo: "사회 변화에 따라 평생 학습이 늘어나는 것은 자연스러운 흐름이라는 뜻이다.",
+        explanationKm: "វាមានន័យថា តាមការផ្លាស់ប្តូរសង្គម ការរៀនពេញមួយជីវិតកើនឡើងគឺជាដំណើរធម្មជាតិ។",
+        vocab: [
+          ["새롭게", "ថ្មីៗ / ជាថ្មី"],
+          ["늘어나다", "កើនឡើង"],
+          ["평생 학습", "ការរៀនពេញមួយជីវិត"]
+        ]
+      },
+      {
+        id: 8,
+        section: "Vocabulary & Grammar",
+        type: "vocab",
+        question: "'진학'의 뜻으로 가장 알맞은 것은 무엇입니까?",
+        questionKm: "តើមួយណាសមបំផុតជាន័យរបស់ '진학'?",
+        romanized: "'Jinhak'ui tteuseuro gajang almateun geoseun mueosimnikka?",
+        answer: 1,
+        options: [
+          { ko: "졸업하다", km: "បញ្ចប់ការសិក្សា" },
+          { ko: "상급 학교에 들어가다", km: "ចូលរៀននៅសាលាកម្រិតខ្ពស់ជាង" },
+          { ko: "휴학하다", km: "ផ្អាកការសិក្សា" },
+          { ko: "전학하다", km: "ផ្ទេរសាលា" }
+        ],
+        explanationKo: "진학은 더 높은 단계의 학교로 들어가는 것을 말한다.",
+        explanationKm: "진학 មានន័យថា ចូលទៅសិក្សានៅសាលាដែលមានកម្រិតខ្ពស់ជាង។",
+        vocab: [
+          ["상급", "កម្រិតខ្ពស់"],
+          ["학교", "សាលា"],
+          ["들어가다", "ចូលទៅ"]
+        ]
+      },
+      {
+        id: 9,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "그는 바빠서 점심_____ 못 먹고 수업을 계속했다.",
+        questionKm: "គាត់រវល់ខ្លាំង ដល់ថ្នាក់សូម្បីតែអាហារថ្ងៃត្រង់ក៏មិនបានញ៉ាំ ហើយបន្តរៀនទៀត។",
+        romanized: "Geuneun bappaseo jeomsim_____ mot meokgo sueobeul gyesokhaetda.",
+        answer: 2,
+        options: [
+          { ko: "이나", km: "ឬក៏ / ដល់ថ្នាក់" },
+          { ko: "밖에", km: "មានតែ" },
+          { ko: "조차", km: "សូម្បីតែ" },
+          { ko: "처럼", km: "ដូចជា" }
+        ],
+        explanationKo: "점심조차 못 먹었다는 표현으로 바쁜 정도를 강조한다.",
+        explanationKm: "ឃ្លា 'សូម្បីតែអាហារថ្ងៃត្រង់ក៏មិនបានញ៉ាំ' បញ្ជាក់កម្រិតនៃភាពរវល់។",
+        vocab: [
+          ["점심", "អាហារថ្ងៃត្រង់"],
+          ["못 먹다", "មិនបានញ៉ាំ"],
+          ["계속하다", "បន្ត"]
+        ]
+      },
+      {
+        id: 10,
+        section: "Vocabulary & Grammar",
+        type: "grammar",
+        question: "새 학기가 시작되면 학생들이 새로운 환경에 적응하는 데 시간이 걸리기 _____.",
+        questionKm: "នៅពេលឆមាសថ្មីចាប់ផ្តើម វាជារឿងធម្មតាដែលសិស្សត្រូវចំណាយពេលសម្របខ្លួនទៅបរិយាកាសថ្មី។",
+        romanized: "Sae hakgiga sijakdoemyeon haksaengdeuri saeroun hwangyeonge jeogeunghaneun de sigani geolligi _____.",
+        answer: 1,
+        options: [
+          { ko: "마련이다", km: "តែងតែជា ធម្មតា" },
+          { ko: "마련이다", km: "តែងតែជា ធម្មតា" },
+          { ko: "조차", km: "សូម្បីតែ" },
+          { ko: "때문에", km: "ដោយសារ" }
+        ],
+        explanationKo: "새로운 환경에 적응하는 데 시간이 드는 것은 자연스럽다.",
+        explanationKm: "ការចំណាយពេលសម្របខ្លួនទៅបរិយាកាសថ្មី គឺជារឿងធម្មតា។",
+        vocab: [
+          ["새 학기", "ឆមាសថ្មី"],
+          ["환경", "បរិយាកាស"],
+          ["적응하다", "សម្របខ្លួន"]
+        ]
+      },
+      {
+        id: 11,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "한국에서는 지역과 나이에 따라 다양한 언어생활이 나타난다. 같은 한국어를 사용해도 세대별로 자주 쓰는 표현이 다르고, 직장과 학교에서도 말투가 달라질 수 있다.",
+        passageKm: "នៅកូរ៉េ មានការប្រើភាសាបែបផ្សេងៗគ្នាទៅតាមតំបន់ និងអាយុ។ ទោះប្រើភាសាកូរ៉េដូចគ្នាក៏ដោយ កន្សោមដែលប្រើញឹកញាប់ខុសគ្នាតាមជំនាន់ ហើយសូម្បីតែនៅកន្លែងធ្វើការ និងសាលារៀន ការនិយាយក៏អាចខុសគ្នាផងដែរ។",
+        question: "이 글의 중심 내용은 무엇입니까?",
+        questionKm: "តើខ្លឹមសារសំខាន់នៃអត្ថបទនេះជាអ្វី?",
+        romanized: "I geuri jungsim naeyongeun mueosimnikka?",
+        answer: 0,
+        options: [
+          { ko: "한국의 언어생활은 상황에 따라 다양하다.", km: "ជីវិតភាសានៅកូរ៉េមានភាពចម្រុះតាមស្ថានភាព" },
+          { ko: "한국에서는 외국어만 중요하다.", km: "នៅកូរ៉េ មានតែភាសាបរទេសប៉ុណ្ណោះដែលសំខាន់" },
+          { ko: "학생들은 같은 말만 사용한다.", km: "សិស្សប្រើតែពាក្យដូចគ្នា" },
+          { ko: "직장에서는 말을 하지 않는다.", km: "នៅកន្លែងធ្វើការ មិននិយាយទេ" }
+        ],
+        explanationKo: "글은 지역, 나이, 장소에 따라 언어생활이 달라진다고 설명한다.",
+        explanationKm: "អត្ថបទពន្យល់ថា ការប្រើភាសាខុសគ្នាតាមតំបន់ អាយុ និងទីកន្លែង។",
+        vocab: [
+          ["지역", "តំបន់"],
+          ["세대별", "តាមជំនាន់"],
+          ["말투", "សំនៀងនិយាយ"]
+        ]
+      },
+      {
+        id: 12,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "학교에서는 친구끼리 편하게 말하지만, 선생님께는 존댓말을 사용해야 한다. 이런 언어 예절은 원활한 인간관계를 만드는 데 중요하다.",
+        passageKm: "នៅសាលា មិត្តភក្តិនិយាយគ្នាបែបសាមញ្ញ ប៉ុន្តែត្រូវប្រើពាក្យគោរពចំពោះគ្រូ។ សុជីវធម៌ភាសាបែបនេះមានសារៈសំខាន់សម្រាប់បង្កើតទំនាក់ទំនងល្អ។",
+        question: "다음 중 맞는 것은 무엇입니까?",
+        questionKm: "ក្នុងចំណោមខាងក្រោម តើមួយណាត្រឹមត្រូវ?",
+        romanized: "Daeum jung manneun geoseun mueosimnikka?",
+        answer: 2,
+        options: [
+          { ko: "학교에서는 누구에게나 반말을 쓴다.", km: "នៅសាលា ប្រើភាសាសាមញ្ញចំពោះគ្រប់គ្នា" },
+          { ko: "존댓말은 필요 없다.", km: "ពាក្យគោរពមិនចាំបាច់ទេ" },
+          { ko: "선생님께는 존댓말을 써야 한다.", km: "ចំពោះគ្រូ ត្រូវប្រើពាក្យគោរព" },
+          { ko: "언어 예절은 인간관계와 관계없다.", km: "សុជីវធម៌ភាសាមិនទាក់ទងនឹងទំនាក់ទំនងមនុស្សទេ" }
+        ],
+        explanationKo: "글에서 선생님께는 존댓말을 써야 한다고 했다.",
+        explanationKm: "អត្ថបទបាននិយាយថា ត្រូវប្រើពាក្យគោរពចំពោះគ្រូ។",
+        vocab: [
+          ["존댓말", "ពាក្យគោរព"],
+          ["언어 예절", "សុជីវធម៌ភាសា"],
+          ["원활한", "រលូន"]
+        ]
+      },
+      {
+        id: 13,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "요즘에는 인터넷과 스마트폰의 영향으로 줄임말과 신조어를 사용하는 사람이 많아졌다. 그러나 상황에 따라 적절한 표현을 선택하는 것이 중요하다.",
+        passageKm: "សព្វថ្ងៃ ដោយសារឥទ្ធិពលអ៊ីនធឺណិត និងស្មាតហ្វូន មានមនុស្សជាច្រើនប្រើពាក្យកាត់ និងពាក្យថ្មីៗ។ ប៉ុន្តែ សំខាន់គឺការជ្រើសរើសកន្សោមដែលសមរម្យតាមស្ថានភាព។",
+        question: "이 글에서 강조하는 것은 무엇입니까?",
+        questionKm: "តើអត្ថបទនេះសង្កត់ធ្ងន់លើអ្វី?",
+        romanized: "I geureseo gangjohaneun geoseun mueosimnikka?",
+        answer: 1,
+        options: [
+          { ko: "신조어는 절대 쓰면 안 된다.", km: "មិនត្រូវប្រើពាក្យថ្មីដាច់ខាត" },
+          { ko: "상황에 맞는 표현을 선택해야 한다.", km: "ត្រូវជ្រើសរើសកន្សោមដែលសមនឹងស្ថានភាព" },
+          { ko: "인터넷을 사용하지 말아야 한다.", km: "មិនគួរប្រើអ៊ីនធឺណិត" },
+          { ko: "모든 사람이 같은 말을 써야 한다.", km: "មនុស្សគ្រប់គ្នាត្រូវប្រើពាក្យដូចគ្នា" }
+        ],
+        explanationKo: "핵심은 줄임말 사용 여부보다 상황에 맞는 표현 선택이다.",
+        explanationKm: "ចំណុចសំខាន់មិនមែនស្ថិតនៅការប្រើពាក្យកាត់ឬអត់ទេ ប៉ុន្តែនៅលើការជ្រើសរើសពាក្យឱ្យសមស្រប។",
+        vocab: [
+          ["줄임말", "ពាក្យកាត់"],
+          ["신조어", "ពាក្យបង្កើតថ្មី"],
+          ["적절하다", "សមរម្យ"]
+        ]
+      },
+      {
+        id: 14,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "같은 말이라도 억양이나 표정에 따라 상대방이 다르게 느낄 수 있다. 그래서 말의 내용뿐 아니라 말하는 태도도 중요하다.",
+        passageKm: "ទោះជាពាក្យដូចគ្នាក៏ដោយ តាមសំឡេងឡើងចុះ ឬទឹកមុខ អ្នកស្តាប់អាចមានអារម្មណ៍ខុសគ្នា។ ដូច្នេះ មិនត្រឹមតែខ្លឹមសារនៃពាក្យប៉ុណ្ណោះទេ ប៉ុន្តែឥរិយាបថនិយាយក៏សំខាន់ដែរ។",
+        question: "다음 중 글의 내용과 같은 것은 무엇입니까?",
+        questionKm: "ក្នុងចំណោមខាងក្រោម តើមួយណាដូចនឹងខ្លឹមសារអត្ថបទ?",
+        romanized: "Daeum jung geurui naeyonggwa gateun geoseun mueosimnikka?",
+        answer: 3,
+        options: [
+          { ko: "말의 내용만 중요하다.", km: "សំខាន់តែខ្លឹមសារពាក្យប៉ុណ្ណោះ" },
+          { ko: "표정은 의미가 없다.", km: "ទឹកមុខគ្មានន័យទេ" },
+          { ko: "억양은 전혀 중요하지 않다.", km: "សំនៀងឡើងចុះមិនសំខាន់សោះ" },
+          { ko: "말하는 태도도 중요하다.", km: "ឥរិយាបថនិយាយក៏សំខាន់ដែរ" }
+        ],
+        explanationKo: "글은 억양, 표정, 태도도 의사소통에 영향을 준다고 말한다.",
+        explanationKm: "អត្ថបទនិយាយថា សំនៀង ទឹកមុខ និងឥរិយាបថ មានឥទ្ធិពលលើការទំនាក់ទំនង។",
+        vocab: [
+          ["억양", "សំនៀងឡើងចុះ"],
+          ["표정", "ទឹកមុខ"],
+          ["태도", "ឥរិយាបថ"]
+        ]
+      },
+      {
+        id: 15,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "한국 사회에서는 나이 차이에 따라 호칭이 달라지는 경우가 많다. 친한 사이에서도 상대방을 어떻게 부르는지가 중요하다.",
+        passageKm: "ក្នុងសង្គមកូរ៉េ តាមភាពខុសគ្នានៃអាយុ ឈ្មោះហៅក៏ខុសគ្នាញឹកញាប់។ សូម្បីតែនៅក្នុងទំនាក់ទំនងជិតស្និទ្ធ ការហៅគ្នាយ៉ាងដូចម្តេចក៏សំខាន់ដែរ។",
+        question: "이 글에 따르면 중요한 것은 무엇입니까?",
+        questionKm: "យោងតាមអត្ថបទនេះ តើអ្វីសំខាន់?",
+        romanized: "I geure ttareumyeon jungyohan geoseun mueosimnikka?",
+        answer: 1,
+        options: [
+          { ko: "나이를 숨기는 것", km: "ការលាក់អាយុ" },
+          { ko: "상대방을 적절하게 부르는 것", km: "ការហៅអ្នកដទៃឱ្យសមរម្យ" },
+          { ko: "아무 호칭이나 사용하는 것", km: "ប្រើពាក្យហៅណាក៏បាន" },
+          { ko: "친하면 존중이 필요 없는 것", km: "បើស្និទ្ធគ្នា មិនចាំបាច់គោរព" }
+        ],
+        explanationKo: "호칭은 관계와 예절을 보여 주는 중요한 요소이다.",
+        explanationKm: "ពាក្យហៅគឺជាធាតុសំខាន់ដែលបង្ហាញទំនាក់ទំនង និងសុជីវធម៌។",
+        vocab: [
+          ["호칭", "ពាក្យហៅ"],
+          ["친한 사이", "ទំនាក់ទំនងជិតស្និទ្ធ"],
+          ["적절하게", "យ៉ាងសមរម្យ"]
+        ]
+      },
+      {
+        id: 16,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "다문화 가정의 아이들은 집에서 부모의 모국어를 배우고 학교에서는 한국어를 배운다. 이런 경험은 언어 능력을 넓히는 데 도움이 된다.",
+        passageKm: "កុមារនៅគ្រួសារពហុវប្បធម៌ រៀនភាសាមាតាបិតានៅផ្ទះ ហើយរៀនភាសាកូរ៉េនៅសាលា។ បទពិសោធន៍បែបនេះជួយពង្រីកសមត្ថភាពភាសា។",
+        question: "다음 중 맞는 내용은 무엇입니까?",
+        questionKm: "ក្នុងចំណោមខាងក្រោម តើខ្លឹមសារណាត្រឹមត្រូវ?",
+        romanized: "Daeum jung manneun naeyongeun mueosimnikka?",
+        answer: 2,
+        options: [
+          { ko: "다문화 가정의 아이들은 한 언어만 배운다.", km: "កុមារគ្រួសារពហុវប្បធម៌រៀនតែភាសាមួយ" },
+          { ko: "학교에서는 부모의 모국어만 배운다.", km: "នៅសាលា រៀនតែភាសាមាតាបិតា" },
+          { ko: "두 언어 경험은 언어 능력에 도움이 된다.", km: "បទពិសោធន៍ពីរភាសាជួយសមត្ថភាពភាសា" },
+          { ko: "이런 경험은 문제가 되기 마련이다.", km: "បទពិសោធន៍បែបនេះជាបញ្ហាជាធម្មតា" }
+        ],
+        explanationKo: "글은 두 언어를 배우는 경험이 긍정적이라고 설명한다.",
+        explanationKm: "អត្ថបទពន្យល់ថា បទពិសោធន៍រៀនពីរភាសាជាអ្វីវិជ្ជមាន។",
+        vocab: [
+          ["다문화 가정", "គ្រួសារពហុវប្បធម៌"],
+          ["모국어", "ភាសាមាតុភូមិ"],
+          ["넓히다", "ពង្រីក"]
+        ]
+      },
+      {
+        id: 17,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "어떤 표현은 친근하게 들릴 수 있지만, 공식적인 자리에서는 부적절할 수 있다. 따라서 장소와 상대를 고려해 말해야 한다.",
+        passageKm: "កន្សោមខ្លះអាចស្តាប់ទៅជិតស្និទ្ធ ប៉ុន្តែនៅកន្លែងផ្លូវការអាចមិនសមរម្យ។ ដូច្នេះ ត្រូវនិយាយដោយគិតពីទីកន្លែង និងអ្នកស្តាប់។",
+        question: "이 글의 내용과 맞지 않는 것은 무엇입니까?",
+        questionKm: "តើមួយណាមិនត្រូវនឹងខ្លឹមសារអត្ថបទនេះ?",
+        romanized: "I geurui naeyonggwa matji anneun geoseun mueosimnikka?",
+        answer: 3,
+        options: [
+          { ko: "공식적인 자리에서는 표현을 조심해야 한다.", km: "នៅកន្លែងផ្លូវការ ត្រូវប្រុងប្រយ័ត្នការប្រើពាក្យ" },
+          { ko: "상대방을 고려해야 한다.", km: "ត្រូវគិតពីអ្នកដទៃ" },
+          { ko: "장소에 따라 말이 달라질 수 있다.", km: "តាមទីកន្លែង ពាក្យនិយាយអាចខុសគ្នា" },
+          { ko: "친근한 표현은 어디서나 사용해도 된다.", km: "កន្សោមជិតស្និទ្ធអាចប្រើគ្រប់ទីកន្លែងបាន" }
+        ],
+        explanationKo: "공식적인 자리에서는 친근한 표현이 부적절할 수 있다.",
+        explanationKm: "នៅកន្លែងផ្លូវការ កន្សោមជិតស្និទ្ធអាចមិនសមរម្យ។",
+        vocab: [
+          ["공식적", "ផ្លូវការ"],
+          ["부적절하다", "មិនសមរម្យ"],
+          ["고려하다", "ពិចារណា"]
+        ]
+      },
+      {
+        id: 18,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "언어는 단순한 의사소통 수단이 아니라 그 사회의 문화와 가치관을 담고 있다. 그래서 언어를 배우면 문화도 함께 이해하게 된다.",
+        passageKm: "ភាសាមិនមែនគ្រាន់តែជាមធ្យោបាយទំនាក់ទំនងទេ ប៉ុន្តែថែមទាំងផ្ទុកវប្បធម៌ និងគុណតម្លៃរបស់សង្គមនោះផងដែរ។ ដូច្នេះ ពេលរៀនភាសា ក៏យល់វប្បធម៌ជាមួយគ្នាផងដែរ។",
+        question: "이 글에서 알 수 있는 것은 무엇입니까?",
+        questionKm: "តើយើងអាចដឹងអ្វីពីអត្ថបទនេះ?",
+        romanized: "I geureseo al su inneun geoseun mueosimnikka?",
+        answer: 0,
+        options: [
+          { ko: "언어를 배우면 문화를 이해하는 데 도움이 된다.", km: "រៀនភាសាជួយឱ្យយល់វប្បធម៌" },
+          { ko: "문화와 언어는 관계가 없다.", km: "វប្បធម៌និងភាសាមិនទាក់ទងគ្នា" },
+          { ko: "언어는 소리만 중요하다.", km: "ក្នុងភាសា សំឡេងសំខាន់តែប៉ុណ្ណោះ" },
+          { ko: "가치관은 언어와 무관하다.", km: "គុណតម្លៃមិនទាក់ទងនឹងភាសា" }
+        ],
+        explanationKo: "언어 안에는 문화와 가치관이 담겨 있으므로 문화 이해에 도움이 된다.",
+        explanationKm: "ដោយសារភាសាផ្ទុកវប្បធម៌ និងគុណតម្លៃ ដូច្នេះវាជួយឱ្យយល់វប្បធម៌។",
+        vocab: [
+          ["의사소통", "ការទំនាក់ទំនង"],
+          ["가치관", "គុណតម្លៃ / ទស្សនៈតម្លៃ"],
+          ["담고 있다", "ផ្ទុក / រួមមាន"]
+        ]
+      },
+      {
+        id: 19,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "외국인이 한국어를 배울 때 문법뿐 아니라 실제 생활에서 자주 쓰는 표현을 익히는 것이 중요하다. 그래야 자연스럽게 대화할 수 있다.",
+        passageKm: "នៅពេលជនបរទេសរៀនភាសាកូរ៉េ មិនត្រឹមតែវេយ្យាករណ៍ទេ ប៉ុន្តែសំខាន់គឺត្រូវចេះកន្សោមដែលប្រើញឹកញាប់ក្នុងជីវិតពិតផងដែរ។ ទើបអាចសន្ទនាបានធម្មជាតិ។",
+        question: "글의 내용으로 맞는 것은 무엇입니까?",
+        questionKm: "តើមួយណាត្រឹមត្រូវតាមខ្លឹមសារអត្ថបទ?",
+        romanized: "Geurui naeyongeuro manneun geoseun mueosimnikka?",
+        answer: 1,
+        options: [
+          { ko: "문법만 배우면 충분하다.", km: "រៀនតែវេយ្យាករណ៍គ្រប់គ្រាន់ហើយ" },
+          { ko: "실생활 표현도 배워야 자연스럽게 말할 수 있다.", km: "ត្រូវរៀនកន្សោមជីវិតពិតដែរ ទើបនិយាយធម្មជាតិបាន" },
+          { ko: "대화에는 문법이 필요 없다.", km: "ការសន្ទនាមិនត្រូវការវេយ្យាករណ៍ទេ" },
+          { ko: "외국인은 한국어를 배우기 어렵지 않다.", km: "ជនបរទេសរៀនកូរ៉េមិនពិបាកទេ" }
+        ],
+        explanationKo: "핵심은 문법과 함께 실생활 표현을 익히는 것이다.",
+        explanationKm: "ចំណុចសំខាន់គឺរៀនទាំងវេយ្យាករណ៍ និងកន្សោមប្រើប្រាស់ក្នុងជីវិតពិត។",
+        vocab: [
+          ["실제 생활", "ជីវិតពិត"],
+          ["익히다", "ហ្វឹកហាត់ឱ្យចេះ"],
+          ["자연스럽게", "យ៉ាងធម្មជាតិ"]
+        ]
+      },
+      {
+        id: 20,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "어린아이들은 주변 사람들의 말을 들으면서 자연스럽게 언어를 습득한다. 따라서 가정과 학교의 언어 환경이 매우 중요하다.",
+        passageKm: "កុមារតូចៗ ទទួលយកភាសាដោយធម្មជាតិតាមរយៈការស្តាប់ពាក្យពីមនុស្សជុំវិញ។ ដូច្នេះ បរិយាកាសភាសានៅផ្ទះ និងសាលាមានសារៈសំខាន់ខ្លាំងណាស់។",
+        question: "이 글에서 말하는 것은 무엇입니까?",
+        questionKm: "តើអត្ថបទនេះនិយាយអំពីអ្វី?",
+        romanized: "I geureseo malhaneun geoseun mueosimnikka?",
+        answer: 2,
+        options: [
+          { ko: "아이들은 책만 읽어서 언어를 배운다.", km: "កុមាររៀនភាសាដោយអានសៀវភៅតែប៉ុណ្ណោះ" },
+          { ko: "학교는 언어 습득과 관계없다.", km: "សាលាមិនទាក់ទងនឹងការទទួលយកភាសាទេ" },
+          { ko: "주변 언어 환경이 언어 습득에 중요하다.", km: "បរិយាកាសភាសាជុំវិញសំខាន់ចំពោះការទទួលយកភាសា" },
+          { ko: "어린아이는 언어를 늦게 배운다.", km: "កុមារតូចរៀនភាសាយឺត" }
+        ],
+        explanationKo: "언어 환경의 중요성을 설명하는 글이다.",
+        explanationKm: "អត្ថបទនេះពន្យល់ពីសារៈសំខាន់នៃបរិយាកាសភាសា។",
+        vocab: [
+          ["습득하다", "ទទួលយក / ស្ទាត់ជំនាញ"],
+          ["주변", "ជុំវិញ"],
+          ["환경", "បរិស្ថាន"]
+        ]
+      },
+      {
+        id: 21,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "회사에서는 정확하고 예의 바른 표현이 중요하다. 특히 이메일이나 보고서를 쓸 때는 구어체보다 문어체를 사용하는 것이 일반적이다.",
+        passageKm: "នៅក្រុមហ៊ុន កន្សោមដែលត្រឹមត្រូវ និងមានសុជីវធម៌មានសារៈសំខាន់។ ជាពិសេស ពេលសរសេរអ៊ីមែល ឬរបាយការណ៍ ជាទូទៅគេប្រើភាសាសរសេរជាងភាសានិយាយ។",
+        question: "다음 중 맞는 것은 무엇입니까?",
+        questionKm: "ក្នុងចំណោមខាងក្រោម តើមួយណាត្រឹមត្រូវ?",
+        romanized: "Daeum jung manneun geoseun mueosimnikka?",
+        answer: 0,
+        options: [
+          { ko: "이메일과 보고서에는 문어체를 많이 쓴다.", km: "ក្នុងអ៊ីមែល និងរបាយការណ៍ គេប្រើភាសាសរសេរច្រើន" },
+          { ko: "회사에서는 예의가 중요하지 않다.", km: "នៅក្រុមហ៊ុន សុជីវធម៌មិនសំខាន់ទេ" },
+          { ko: "보고서는 반말로 써도 된다.", km: "របាយការណ៍អាចសរសេរភាសាសាមញ្ញបាន" },
+          { ko: "구어체가 항상 더 좋다.", km: "ភាសានិយាយតែងតែល្អជាង" }
+        ],
+        explanationKo: "회사 문서에는 보통 문어체를 사용한다.",
+        explanationKm: "ក្នុងឯកសារក្រុមហ៊ុន ជាទូទៅគេប្រើភាសាសរសេរ។",
+        vocab: [
+          ["예의 바르다", "មានសុជីវធម៌"],
+          ["구어체", "ភាសានិយាយ"],
+          ["문어체", "ភាសាសរសេរ"]
+        ]
+      },
+      {
+        id: 22,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "최근에는 외국인 주민이 늘어나면서 공공기관에서도 여러 언어로 안내문을 제공하는 경우가 많아졌다. 이는 사회 통합에 도움이 된다.",
+        passageKm: "ពេលថ្មីៗនេះ ដោយសារចំនួនជនបរទេសរស់នៅកើនឡើង ស្ថាប័នសាធារណៈក៏ផ្តល់សេចក្តីណែនាំជាច្រើនភាសាច្រើនឡើងផងដែរ។ វាជួយដល់ការរួមបញ្ចូលសង្គម។",
+        question: "이 글의 내용으로 가장 알맞은 것은 무엇입니까?",
+        questionKm: "តើមួយណាសមបំផុតតាមខ្លឹមសារអត្ថបទ?",
+        romanized: "I geurui naeyongeuro gajang almateun geoseun mueosimnikka?",
+        answer: 3,
+        options: [
+          { ko: "공공기관은 한국어만 사용해야 한다.", km: "ស្ថាប័នសាធារណៈគួរប្រើតែកូរ៉េ" },
+          { ko: "외국인 주민은 줄어들고 있다.", km: "ចំនួនជនបរទេសកំពុងថយចុះ" },
+          { ko: "안내문은 필요하지 않다.", km: "សេចក្តីណែនាំមិនចាំបាច់ទេ" },
+          { ko: "여러 언어 안내는 사회 통합에 도움이 된다.", km: "សេចក្តីណែនាំជាច្រើនភាសាជួយដល់ការរួមបញ្ចូលសង្គម" }
+        ],
+        explanationKo: "여러 언어 사용은 외국인 주민의 이해를 돕고 사회 통합에도 긍정적이다.",
+        explanationKm: "ការប្រើច្រើនភាសា ជួយឱ្យជនបរទេសយល់ងាយ និងមានប្រយោជន៍ដល់ការរួមបញ្ចូលសង្គម។",
+        vocab: [
+          ["공공기관", "ស្ថាប័នសាធារណៈ"],
+          ["안내문", "សេចក្តីណែនាំ"],
+          ["사회 통합", "ការរួមបញ្ចូលសង្គម"]
+        ]
+      },
+      {
+        id: 23,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "방송과 유튜브의 영향으로 표준어뿐 아니라 지역 방언에 대한 관심도 높아지고 있다. 사람들은 방언을 통해 지역 문화를 이해하기도 한다.",
+        passageKm: "ដោយឥទ្ធិពលនៃការផ្សាយ និងយូធូប មិនត្រឹមតែភាសាមានស្តង់ដារទេ ប៉ុន្តែក៏មានការចាប់អារម្មណ៍លើភាសាប្រចាំតំបន់កើនឡើងផងដែរ។ មនុស្សមួយចំនួនយល់វប្បធម៌តំបន់តាមរយៈភាសាប្រចាំតំបន់។",
+        question: "다음 중 맞는 내용은 무엇입니까?",
+        questionKm: "តើមួយណាជាខ្លឹមសារត្រឹមត្រូវ?",
+        romanized: "Daeum jung manneun naeyongeun mueosimnikka?",
+        answer: 1,
+        options: [
+          { ko: "방언은 없어져야 한다.", km: "ភាសាប្រចាំតំបន់គួរតែបាត់បង់" },
+          { ko: "방언은 지역 문화를 이해하는 데 도움이 된다.", km: "ភាសាប្រចាំតំបន់ជួយយល់វប្បធម៌តំបន់" },
+          { ko: "표준어는 이제 사용하지 않는다.", km: "ឥឡូវមិនប្រើភាសាស្តង់ដារទៀតទេ" },
+          { ko: "유튜브는 언어와 관계없다.", km: "យូធូបមិនទាក់ទងនឹងភាសាទេ" }
+        ],
+        explanationKo: "글은 방언이 지역 문화 이해에 도움을 준다고 말한다.",
+        explanationKm: "អត្ថបទនិយាយថា ភាសាប្រចាំតំបន់ជួយយល់វប្បធម៌តំបន់។",
+        vocab: [
+          ["표준어", "ភាសាស្តង់ដារ"],
+          ["방언", "ភាសាប្រចាំតំបន់"],
+          ["관심", "ការចាប់អារម្មណ៍"]
+        ]
+      },
+      {
+        id: 24,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "말을 잘한다는 것은 단순히 많이 말하는 것이 아니다. 상대방의 말을 잘 듣고 상황에 맞게 표현하는 능력도 필요하다.",
+        passageKm: "ការនិយាយបានល្អ មិនមែនមានន័យថានិយាយច្រើនប៉ុណ្ណោះទេ។ ត្រូវមានសមត្ថភាពស្តាប់អ្នកដទៃបានល្អ និងបង្ហាញពាក្យឱ្យសមនឹងស្ថានភាពផងដែរ។",
+        question: "이 글과 같은 내용은 무엇입니까?",
+        questionKm: "តើមួយណាមានខ្លឹមសារដូចអត្ថបទនេះ?",
+        romanized: "I geulgwa gateun naeyongeun mueosimnikka?",
+        answer: 2,
+        options: [
+          { ko: "말을 잘하려면 많이 말하기만 하면 된다.", km: "បើចង់និយាយល្អ គ្រាន់តែនិយាយច្រើនគ្រប់គ្រាន់" },
+          { ko: "상대방의 말을 들을 필요가 없다.", km: "មិនចាំបាច់ស្តាប់អ្នកដទៃទេ" },
+          { ko: "잘 듣는 능력도 중요하다.", km: "សមត្ថភាពស្តាប់ល្អក៏សំខាន់ដែរ" },
+          { ko: "상황과 표현은 관계없다.", km: "ស្ថានភាពនិងកន្សោមមិនទាក់ទងគ្នា" }
+        ],
+        explanationKo: "의사소통은 말하기와 듣기가 함께 중요하다.",
+        explanationKm: "ការទំនាក់ទំនង ត្រូវការទាំងការនិយាយ និងការស្តាប់។",
+        vocab: [
+          ["단순히", "គ្រាន់តែ"],
+          ["상대방", "អ្នកដទៃ"],
+          ["능력", "សមត្ថភាព"]
+        ]
+      },
+      {
+        id: 25,
+        section: "Reading Comprehension",
+        type: "reading",
+        passage: "언어생활은 시대의 변화를 반영한다. 새로운 매체가 등장하면 새로운 표현도 생기기 마련이다.",
+        passageKm: "ជីវិតភាសាបង្ហាញការផ្លាស់ប្តូរនៃសម័យកាល។ នៅពេលមានមេឌៀថ្មីកើតឡើង កន្សោមថ្មីៗក៏តែងតែកើតមានផងដែរ។",
+        question: "이 글에서 사용된 문법 '-기 마련이다'의 의미로 알맞은 것은 무엇입니까?",
+        questionKm: "តើន័យសមរម្យនៃវេយ្យាករណ៍ '-기 마련이다' ដែលប្រើក្នុងអត្ថបទនេះជាអ្វី?",
+        romanized: "I geureseo sayongdoen munbeop '-gi maryeonida'ui uimiro almateun geoseun mueosimnikka?",
+        answer: 0,
+        options: [
+          { ko: "자연스럽게 그렇게 된다", km: "វាតែងតែកើតឡើងតាមធម្មជាតិ" },
+          { ko: "절대 일어나지 않는다", km: "មិនកើតឡើងដាច់ខាត" },
+          { ko: "우연히 한 번 생긴다", km: "កើតឡើងដោយចៃដន្យម្តង" },
+          { ko: "반드시 금지된다", km: "ត្រូវបានហាមឃាត់ដាច់ខាត" }
+        ],
+        explanationKo: "-기 마련이다는 일반적인 경향이나 자연스러운 결과를 나타낸다.",
+        explanationKm: "-기 마련이다 បង្ហាញនិន្នាការទូទៅ ឬលទ្ធផលដែលកើតឡើងតាមធម្មជាតិ។",
+        vocab: [
+          ["반영하다", "ឆ្លុះបញ្ចាំង"],
+          ["매체", "មេឌៀ"],
+          ["등장하다", "បង្ហាញខ្លួន / កើតឡើង"]
+        ]
+      },
+      {
+        id: 26,
+        section: "Culture & Society",
+        type: "culture",
+        question: "평생 교육에 대한 설명으로 가장 알맞은 것은 무엇입니까?",
+        questionKm: "តើមួយណាសមបំផុតជាការពន្យល់អំពី 'ការអប់រំពេញមួយជីវិត'?",
+        romanized: "Pyeongsaeng gyoyuge daehan seolmyeongeuro gajang almateun geoseun mueosimnikka?",
+        answer: 2,
+        options: [
+          { ko: "어린이만 받는 교육", km: "ការអប់រំសម្រាប់កុមារតែប៉ុណ្ណោះ" },
+          { ko: "학교에서만 가능한 교육", km: "ការអប់រំដែលអាចធ្វើបានតែក្នុងសាលា" },
+          { ko: "전 생애에 걸쳐 계속 배우는 교육", km: "ការអប់រំដែលបន្តរៀនពេញមួយជីវិត" },
+          { ko: "시험 준비만을 위한 교육", km: "ការអប់រំសម្រាប់ត្រៀមប្រឡងតែប៉ុណ្ណោះ" }
+        ],
+        explanationKo: "평생 교육은 나이와 장소에 관계없이 평생 계속되는 학습을 말한다.",
+        explanationKm: "ការអប់រំពេញមួយជីវិត សំដៅលើការរៀនបន្តពេញមួយជីវិត ដោយមិនគិតអាយុ ឬទីកន្លែង។",
+        vocab: [
+          ["평생", "ពេញមួយជីវិត"],
+          ["걸쳐", "ទូទាំង / ឆ្លងកាត់"],
+          ["계속", "បន្ត"]
+        ]
+      },
+      {
+        id: 27,
+        section: "Culture & Society",
+        type: "culture",
+        question: "한국의 평생 교육 시설로 보기 어려운 것은 무엇입니까?",
+        questionKm: "តើមួយណាពិបាកចាត់ទុកថាជាស្ថាប័នការអប់រំពេញមួយជីវិតនៅកូរ៉េ?",
+        romanized: "Hangugui pyeongsaeng gyoyuk sisello bogi eoryeoun geoseun mueosimnikka?",
+        answer: 3,
+        options: [
+          { ko: "평생학습관", km: "មជ្ឈមណ្ឌលរៀនពេញមួយជីវិត" },
+          { ko: "문화센터", km: "មជ្ឈមណ្ឌលវប្បធម៌" },
+          { ko: "주민자치센터", km: "មជ្ឈមណ្ឌលសហគមន៍មូលដ្ឋាន" },
+          { ko: "고속도로 휴게소", km: "កន្លែងសម្រាកលើផ្លូវល្បឿនលឿន" }
+        ],
+        explanationKo: "고속도로 휴게소는 평생 교육 시설이라고 보기 어렵다.",
+        explanationKm: "កន្លែងសម្រាកលើផ្លូវល្បឿនលឿន មិនមែនជាស្ថាប័នការអប់រំពេញមួយជីវិតទេ។",
+        vocab: [
+          ["시설", "ស្ថាប័ន / កន្លែងបរិក្ខារ"],
+          ["주민", "ប្រជាពលរដ្ឋ"],
+          ["휴게소", "កន្លែងសម្រាក"]
+        ]
+      },
+      {
+        id: 28,
+        section: "Culture & Society",
+        type: "culture",
+        question: "평생 교육이 필요한 이유로 가장 적절한 것은 무엇입니까?",
+        questionKm: "តើមួយណាសមរម្យបំផុតជាមូលហេតុដែលត្រូវការការអប់រំពេញមួយជីវិត?",
+        romanized: "Pyeongsaeng gyoyugi piryohan iyuro gajang jeokjeolhan geoseun mueosimnikka?",
+        answer: 1,
+        options: [
+          { ko: "배움은 학생 때 끝나기 때문이다.", km: "ព្រោះការរៀនបញ្ចប់នៅពេលជាសិស្ស" },
+          { ko: "사회와 기술이 계속 변하기 때문이다.", km: "ព្រោះសង្គម និងបច្ចេកវិទ្យាបន្តផ្លាស់ប្តូរ" },
+          { ko: "모든 사람이 같은 직업을 가져야 하기 때문이다.", km: "ព្រោះមនុស្សគ្រប់គ្នាត្រូវមានការងារដូចគ្នា" },
+          { ko: "시험 점수만 중요하기 때문이다.", km: "ព្រោះសំខាន់តែពិន្ទុប្រឡង" }
+        ],
+        explanationKo: "사회 변화와 기술 발전 때문에 계속 배우는 것이 중요해졌다.",
+        explanationKm: "ដោយសារការផ្លាស់ប្តូរសង្គម និងការអភិវឌ្ឍបច្ចេកវិទ្យា ការរៀនបន្តក្លាយជារឿងសំខាន់។",
+        vocab: [
+          ["기술", "បច្ចេកវិទ្យា"],
+          ["변하다", "ផ្លាស់ប្តូរ"],
+          ["발전", "ការអភិវឌ្ឍ"]
+        ]
+      },
+      {
+        id: 29,
+        section: "Culture & Society",
+        type: "culture",
+        question: "다음 중 한국 사회의 교육 문화에 대한 설명으로 맞는 것은 무엇입니까?",
+        questionKm: "តើមួយណាត្រឹមត្រូវជាការពន្យល់អំពីវប្បធម៌អប់រំនៃសង្គមកូរ៉េ?",
+        romanized: "Daeum jung hanguk sahoeui gyoyuk munhwae daehan seolmyeongeuro manneun geoseun mueosimnikka?",
+        answer: 0,
+        options: [
+          { ko: "학교 교육 외에도 다양한 배움의 기회가 있다.", km: "ក្រៅពីការអប់រំនៅសាលា ក៏មានឱកាសរៀនចម្រុះផ្សេងទៀត" },
+          { ko: "어른은 더 이상 배울 필요가 없다.", km: "មនុស្សពេញវ័យមិនចាំបាច់រៀនទៀតទេ" },
+          { ko: "교육은 어린이만의 것이다.", km: "ការអប់រំជារបស់កុមារតែប៉ុណ្ណោះ" },
+          { ko: "문화센터는 교육과 관계없다.", km: "មជ្ឈមណ្ឌលវប្បធម៌មិនទាក់ទងនឹងការអប់រំទេ" }
+        ],
+        explanationKo: "한국에서는 학교 밖에서도 다양한 평생 학습 기회를 제공한다.",
+        explanationKm: "នៅកូរ៉េ សូម្បីក្រៅសាលាក៏មានឱកាសរៀនពេញមួយជីវិតជាច្រើន។",
+        vocab: [
+          ["다양한", "ចម្រុះ"],
+          ["기회", "ឱកាស"],
+          ["학교 밖", "ក្រៅសាលា"]
+        ]
+      },
+      {
+        id: 30,
+        section: "Culture & Society",
+        type: "culture",
+        question: "평생 교육의 효과로 보기 가장 어려운 것은 무엇입니까?",
+        questionKm: "តើមួយណាពិបាកចាត់ទុកថាជាផលប្រយោជន៍នៃការអប់រំពេញមួយជីវិត?",
+        romanized: "Pyeongsaeng gyoyugui hyogwaro bogi gajang eoryeoun geoseun mueosimnikka?",
+        answer: 3,
+        options: [
+          { ko: "새로운 기술을 배울 수 있다.", km: "អាចរៀនបច្ចេកទេសថ្មី" },
+          { ko: "자기 계발에 도움이 된다.", km: "ជួយអភិវឌ្ឍខ្លួនឯង" },
+          { ko: "사회 참여 기회가 넓어진다.", km: "ពង្រីកឱកាសចូលរួមសង្គម" },
+          { ko: "배움을 완전히 중단하게 된다.", km: "ធ្វើឱ្យបញ្ឈប់ការរៀនទាំងស្រុង" }
+        ],
+        explanationKo: "평생 교육은 배움을 계속하게 하는 것이지 중단하게 하는 것이 아니다.",
+        explanationKm: "ការអប់រំពេញមួយជីវិត គឺធ្វើឱ្យបន្តការរៀន មិនមែនបញ្ឈប់វាទេ។",
+        vocab: [
+          ["효과", "ប្រសិទ្ធភាព / ផលប្រយោជន៍"],
+          ["자기 계발", "ការអភិវឌ្ឍខ្លួនឯង"],
+          ["사회 참여", "ការចូលរួមសង្គម"]
+        ]
+      }
+    ];
+
+    const appMeta = {
+      level: 4,
+      lesson: 11,
+      lessonTitle: "교육 제도",
+      autoPath() {
+        return `KIIP Level ${this.level} > Lesson ${this.lesson} > ${this.lessonTitle}`;
+      }
+    };
+
+    const quizManager = {
+      currentIndex: 0,
+      score: 0,
+      selectedAnswer: null,
+      answered: false,
+      answers: [],
+      fiftyUsed: false,
+      questionTranslated: false,
+      answersTranslated: false,
+
+      start() {
+        document.getElementById('startScreen').classList.add('hidden-el');
+        document.getElementById('quizScreen').classList.remove('hidden-el');
+        document.getElementById('resultScreen').classList.add('hidden-el');
+        document.getElementById('lessonPath').innerText = appMeta.autoPath();
+        document.getElementById('totalNumber').innerText = quizData.length;
+        this.render();
+      },
+
+      render() {
+        const q = quizData[this.currentIndex];
+        this.selectedAnswer = null;
+        this.answered = false;
+        this.fiftyUsed = false;
+        this.questionTranslated = false;
+        this.answersTranslated = false;
+
+        document.getElementById('sectionLabel').innerText = q.section;
+        document.getElementById('currentNumber').innerText = this.currentIndex + 1;
+        document.getElementById('scoreDisplay').innerText = this.score;
+        document.getElementById('progressFill').style.width = ((this.currentIndex) / quizData.length * 100) + '%';
+
+        document.getElementById('questionText').innerText = q.question;
+        document.getElementById('questionRomanized').innerText = q.romanized || '';
+        document.getElementById('questionKhmer').innerText = q.questionKm || '';
+        document.getElementById('questionRomanized').classList.add('hidden-el');
+        document.getElementById('questionKhmer').classList.add('hidden-el');
+
+        document.getElementById('explanationWrap').classList.add('hidden-el');
+        document.getElementById('nextBtn').classList.add('hidden-el');
+        document.getElementById('checkBtn').classList.remove('hidden-el');
+
+        const readingWrap = document.getElementById('readingPassageWrap');
+        if (q.passage) {
+          readingWrap.classList.remove('hidden-el');
+          readingWrap.innerHTML = `
+            <div class="reading-box rounded-2xl p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1">
+                  <h3 class="text-yellow-400 font-bold mb-2">지문</h3>
+                  <p class="leading-relaxed">${q.passage}</p>
+                  <p id="passageKm" class="muted mt-3 hidden-el">${q.passageKm || ''}</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <button class="speaker-btn" onclick="window.smartSpeak(${JSON.stringify(q.passage)}, 'ko-KR')">🔊 KO</button>
+                  <button class="speaker-btn" onclick="window.smartSpeak(${JSON.stringify(q.passageKm || '')}, 'km-KH')">🔊 KM</button>
+                </div>
+              </div>
             </div>
-
-            <p id="score-comment" class="text-sm text-yellow-400 font-medium px-4"></p>
-
-            <div class="bg-[#161B2E] p-4 rounded-xl border border-gray-800 text-left space-y-2 text-xs text-gray-300 max-w-sm mx-auto">
-                <div class="flex justify-between"><span>ឆ្លើយត្រូវ៖</span><span id="stat-correct" class="text-[#10B981] font-bold">0</span></div>
-                <div class="flex justify-between"><span>ឆ្លើយខុស៖</span><span id="stat-wrong" class="text-[#EF4444] font-bold">0</span></div>
-                <div class="flex justify-between"><span>ប្រើប្រាស់ជំនួយ៖</span><span id="stat-[#FFC107]" class="text-[#FFC107]">0</span></div>
-            </div>
-
-            <div class="space-y-2 pt-4 max-w-sm mx-auto">
-                <button onclick="quizManager.startReviewMode()" class="w-full bg-[#161B2E] text-white border border-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-800 transition">
-                    🔄 ឆែកមើលចម្លើយឡើងវិញ (Review)
-                </button>
-                <button onclick="window.location.reload()" class="w-full bg-[#FFC107] text-[#0A0E1A] font-bold py-3 rounded-xl hover:bg-yellow-400 transition">
-                    🔁 ធ្វើតេស្តឡើងវិញម្តងទៀត
-                </button>
-            </div>
-        </div>
-        <footer class="text-center text-[10px] text-gray-600 py-4 max-w-xl mx-auto w-full">
-            KIIP Level 4 Educational Smart Simulation System
-        </footer>
-    </div>
-
-    <footer id="app-footer" class="text-center text-[11px] text-[#94A3B8] py-3 border-t border-gray-900 bg-[#0A0E1A]">
-        រៀបចំឡើងសម្រាប់ការសិក្សាដោយខ្លួនឯង 🇰🇭 ❤ 🇰🇷
-    </footer>
-
-    <script>
-        // Data containing standard 30 questions matching evaluation blueprints
-        const quizDatabase = [
-            // Q1-Q10: Vocabulary & Grammar (-조차 & -기 마련이다)
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "다음 빈칸에 알맞은 것을 고르십시오.\n\n요즘 너무 바빠서 하루 세 끼 식사( ) 할 시간이 없다.",
-                questionKH: "ចូរជ្រើសរើសពាក្យត្រឹមត្រូវបំពេញក្នុងចន្លោះទំនេរ។\n\nសព្វថ្ងៃនេះរវល់ខ្លាំងណាស់ សូម្បីតែពេលវេលាសម្រាប់ញ៉ាំអាហារបីពេលក្នុងមួយថ្ងៃក៏( )មិនមានដែរ។",
-                choices: [
-                    { kr: "조차", kh: "សូម្បីតែ / សូម្បី...ក៏មិន" },
-                    { kr: "마저", kh: "សូម្បី...ចុងក្រោយ" },
-                    { kr: "따라", kh: "តាម / ស្របតាម" },
-                    { kr: "치고", kh: "សម្រាប់ / ឱ្យតែជា" }
-                ],
-                answer: 0,
-                reading: "យូច៊ឹម ណូមូ ប៉ាប៉ាស៊ើ ហារូ សេ គី ស៊ិកសា ចូឆា ហាល ស៊ីហ្គានី អ៊បដា។",
-                translation: "សព្វថ្ងៃនេះរវល់ខ្លាំងណាស់ សូម្បីតែអាហារបីពេលក្នុងមួយថ្ងៃក៏គ្មានពេលញ៉ាំដែរ។ (ប្រើ -조차 សម្រាប់បង្ហាញស្ថានភាពធ្ងន់ធ្ងរដែលសូម្បីរឿងធម្មតាក៏មិនអាចធ្វើបាន)",
-                vocabBreakdown: "요즘: សព្វថ្ងៃនេះ | 바쁘다: រវល់ | 하루 세 끼: អាហារ៣ពេលក្នុងមួយថ្ងៃ | 식사: ការញ៉ាំអាហារ | 시간: ពេលវេលា"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "다음 빈칸에 알맞은 것을 고르십시오.\n\n겨울이 가면 봄이 오( ). 이것은 자연의 이치이다.",
-                questionKH: "ចូរជ្រើសរើសពាក្យត្រឹមត្រូវបំពេញក្នុងចន្លោះទំនេរ។\n\nប្រសិនបើរដូវរងាកន្លងផុតទៅ រដូវផ្ការីក( )។ នេះគឺជាច្បាប់នៃធម្មជាតិ។",
-                choices: [
-                    { kr: "기 마련이다", kh: "តែងតែជាធម្មតា / គង់តែនឹង" },
-                    { kr: "기 일쑤이다", kh: "ជាញឹកញាប់ (ក្នុងន័យមិនល្អ)" },
-                    { kr: "는 편이다", kh: "រាង / ទៅខាង" },
-                    { kr: "기 나름이다", kh: "អាស្រ័យលើ" }
-                ],
-                answer: 0,
-                reading: "ខ្យទូលី ខាម្យន ប៊ូមី អូហ្គី ម៉ារ្យនអ៊ីដា។ អ៊ីកូស៊ីន ឆាយ៉ុននី អ៊ីឈីអ៊ីដា។",
-                translation: "រដូវរងាទៅ ផ្ការីកនឹងមកដល់ជាធម្មតា។ នេះជាច្បាប់ធម្មជាតិ។ (-기 마련이다 ប្រើសម្រាប់បញ្ជាក់ពីរឿងរ៉ាវដែលត្រូវតែកើតឡើងជាដាច់ខាតតាមធម្មជាតិ)",
-                vocabBreakdown: "겨울: រដូវរងា | 봄: រដូវផ្ការីក | 오다: មក | 자연: ធម្មជាតិ | 이치: ច្បាប់/ហេតុផល"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "한국의 학제에 대한 설명으로 빈칸에 알맞은 용어는?\n\n한국은 초등학교 6년, 중학교 3년, 고등학교 3년, 대학교 4년의 ( ) 학제를 따르고 있다.",
-                questionKH: "តើពាក្យគន្លឹះត្រឹមត្រូវសម្រាប់បំពេញចន្លោះទំនេរអំពីប្រព័ន្ធអប់រំកូរ៉េជាអ្វី?\n\nប្រទេសកូរ៉េអនុវត្តតាមប្រព័ន្ធសិក្សា ( ) ដែលមាន បឋមសិក្សា៦ឆ្នាំ, អនុវិទ្យាល័យ៣ឆ្នាំ, វិទ្យាល័យ៣ឆ្នាំ និងសាកលវិទ្យាល័យ៤ឆ្នាំ។",
-                choices: [
-                    { kr: "6-3-3-4", kh: "ប្រព័ន្ធ ៦-៣-៣-៤" },
-                    { kr: "5-3-3-4", kh: "ប្រព័ន្ធ ៥-៣-៣-៤" },
-                    { kr: "6-3-4-2", kh: "ប្រព័ន្ធ ៦-៣-៤-២" },
-                    { kr: "6-4-3-2", kh: "ប្រព័ន្ធ ៦-៤-៣-២" }
-                ],
-                answer: 0,
-                reading: "ហានគូគឹន ឆូដុងហាក្យូ យុកន្យន, ជុងហាក្យូ សាំន្យន, ខូដុងហាក្យូ សាំន្យន, ថេហាក្យូ សាន្យននី យុក-សាំ-សាំ-សា ហាក់ជេរឺល តារ៉ូកូ អ៊ីដា។",
-                translation: "ប្រទេសកូរ៉េប្រើប្រព័ន្ធសិក្សា ៦-៣-៣-៤ ដែលជាប្រព័ន្ធអប់រំស្នូលផ្លូវការរបស់ជាតិ។",
-                vocabBreakdown: "초등학교: សាលាបឋមសិក្សា | 중학교: សាលាអនុវិទ្យាល័យ | 고등학교: សាលាវិទ្យាល័យ | 대학교: សាកលវិទ្យាល័យ | 학제: ប្រព័ន្ធសិក្សា"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "다음 문장에서 밑줄 친 부분과 의미가 가장 유사한 것을 고르십시오.\n\n그는 너무 낙심해서 <u>이름을 부르는 소리조차</u> 듣지 못했다.",
-                questionKH: "ចូរជ្រើសរើសពាក្យដែលមានន័យដូចគ្នាបំផុតទៅនឹងពាក្យដែលបានគូសបន្ទាត់ក្រោម។\n\nគាត់អស់សង្ឃឹមខ្លាំងពេក រហូតដល់<u>សូម្បីតែសំឡេងហៅឈ្មោះក៏</u>មិនអាចឮដែរ។",
-                choices: [
-                    { kr: "이름을 부르는 소리만", kh: "ត្រឹមតែសំឡេងហៅឈ្មោះ" },
-                    { kr: "이름을 부르는 소리까지", kh: "រហូតដល់ទាំងសំឡេងហៅឈ្មោះ" },
-                    { kr: "이름을 부르는 소리조차", kh: "សូម្បីតែសំឡេងហៅឈ្មោះក៏" },
-                    { kr: "이름을 부르는 소리 때문에", kh: "ដោយសារតែសំឡេងហៅឈ្មោះ" }
-                ],
-                answer: 1,
-                reading: "គឺនឺន ណូមូ ណាក់ស៊ីមហេស៊ើ អ៊ីរឺមឺល ភូរឺនឺន សូរីកាជី ទឺតជី មុតហេដា។",
-                translation: "វេយ្យាករណ៍ `-조차` មានន័យស្រដៀងគ្នានឹង `-까지` ក្នុងស្ថានភាពបញ្ជាក់ពីការបន្ថែមអ្វីមួយក្នុងកម្រិតកាន់តែធ្ងន់ធ្ងរ។",
-                vocabBreakdown: "낙심하다: អស់សង្ឃឹម/ធ្លាក់ទឹកចិត្ត | 이름: ឈ្មោះ | 부르다: ហៅ | 소리: សំឡេង | 듣다: ឮ/ស្ដាប់"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "다음 빈칸에 알맞은 것을 고르십시오.\n\n누구나 처음 가보는 길은 헤매( ). 걱정하지 마세요.",
-                questionKH: "ចូរជ្រើសរើសពាក្យត្រឹមត្រូវបំពេញក្នុងចន្លោះទំនេរ។\n\nនរណាក៏ដោយឱ្យតែដើរលើផ្លូវដែលទៅលើកដំបូង គឺតែងតែវង្វេង ( )។ កុំបារម្ភអី។",
-                choices: [
-                    { kr: "기련만", kh: "គួរតែអញ្ចឹងទេប៉ុន្តែ" },
-                    { kr: "기 마련이다", kh: "តែងតែជាធម្មតា" },
-                    { kr: "는 법이 없다", kh: "គ្មានច្បាប់/មិនដែលកើតឡើង" },
-                    { kr: "기 일쑤이다", kh: "ជាញឹកញាប់" }
-                ],
-                answer: 1,
-                reading: "នូគូណា ឆរឺម ខាបូនឺន គីរីន ហេម៉េហ្គី ម៉ារ្យនអ៊ីដា។ ខុកចង់ហាជី ម៉ាសេយ៉ូ។",
-                translation: "ការវង្វេងផ្លូវនៅពេលដើរដំបូងគឺជា រឿងធម្មតាគង់តែនឹងកើតឡើង (`-기 마련이다`)។",
-                vocabBreakdown: "누구나: នរណាក៏ដោយ | 처음: លើកដំបូង | 길: ផ្លូវ | 헤매다: វង្វេង | 걱정하다: បារម្ភ"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "한국에서 의무 교육 기간은 총 몇 년입니까?",
-                questionKH: "តើរយៈពេលនៃការអប់រំកាតព្វកិច្ចនៅប្រទេសកូរ៉េមានរយៈពេលសរុបប៉ុន្មានឆ្នាំ?",
-                choices: [
-                    { kr: "6년 (초등학교)", kh: "៦ឆ្នាំ (បឋមសិក្សា)" },
-                    { kr: "9년 (초등학교 + 중학교)", kh: "៩ឆ្នាំ (បឋមសិក្សា + អនុវិទ្យាល័យ)" },
-                    { kr: "12년 (초등 + 중등 + 고등)", kh: "១២ឆ្នាំ (បឋម + អនុ + វិទ្យាល័យ)" },
-                    { kr: "16년 (대학교까지)", kh: "១៦ឆ្នាំ (រហូតដល់សាកលវិទ្យាល័យ)" }
-                ],
-                answer: 1,
-                reading: "ហានគូកេស៊ើ អ៊ឺមូ ខូយុក គីហ្គានឺន ឆុង គូន្យន អ៊ីមីដា។",
-                translation: "នៅប្រទេសកូរ៉េ ការអប់រំកាតព្វកិច្ច (의무 교육) រួមមានសាលាបឋមសិក្សា (៦ឆ្នាំ) និងអនុវិទ្យាល័យ (៣ឆ្នាំ) សរុបគឺ ៩ឆ្នាំ ដែលមិនត្រូវបង់ថ្លៃសិក្សាឡើយ។",
-                vocabBreakdown: "의무 교육: ការអប់រំកាតព្វកិច្ច | 기간: រយៈពេល | 총: សរុប | 몇 년: ប៉ុន្មានឆ្នាំ"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "다음 빈칸에 알맞은 것을 고르십시오.\n\n갑자기 사고를 당하면 누구나 당황하( ).",
-                questionKH: "ចូរជ្រើសរើសពាក្យត្រឹមត្រូវបំពេញក្នុងចន្លោះទំនេរ។\n\nបើជួបគ្រោះថ្នាក់ភ្លាមៗ នរណាក៏ដោយក៏តែងតែស្លន់ស្លោ ( )។",
-                choices: [
-                    { kr: "기 마련이다", kh: "តែងតែជាធម្មតា" },
-                    { kr: "는 셈이다", kh: "ស្មើនឹង / ចាត់ទុកថា" },
-                    { kr: "기 마련하겠다", kh: "ទម្រង់ខុស" },
-                    { kr: "조차 없다", kh: "សូម្បីតែ...ក៏គ្មាន" }
-                ],
-                answer: 0,
-                reading: "កាប់ចាកី សាគូរឺល ថាងហាម្យន នូគូណា ថាំងហ្វាំងហ្គី ម៉ារ្យនអ៊ីដា។",
-                translation: "ជួបគ្រោះថ្នាក់ភ្លាមស្លន់ស្លោភ្លែត ជារឿងធម្មជាតិរបស់មនុស្សទូទៅ ត្រូវប្រើ `-기 마련이다`។",
-                vocabBreakdown: "갑자기: ភ្លាមៗ | 사고: គ្រោះថ្នាក់ | 당하다: ជួបប្រទះ | 당황하다: ស្លន់ស្លោ/ភ័យចំបើម"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "다음 빈칸에 알맞은 말을 고르십시오.\n\n심한 감기에 걸려서 목소리( ) 나오지 않는다.",
-                questionKH: "ចូរជ្រើសរើសពាក្យត្រឹមត្រូវបំពេញក្នុងចន្លោះទំនេរ។\n\nដោយសារតែកើតជំងឺគ្រុនផ្តាសាយធ្ងន់ធ្ងរ សូម្បីតែសំឡេង ( ) ក៏មិនចេញមកដែរ។",
-                choices: [
-                    { kr: "조차", kh: "សូម្បីតែ" },
-                    { kr: "마저도", kh: "សូម្បីតែ...ក៏ដោយ" },
-                    { kr: "조차도", kh: "សូម្បីតែ...ក៏ដោយ (ចម្លើយលម្អិត)" },
-                    { kr: "정답 없음", kh: "គ្មានចម្លើយត្រូវ" }
-                ],
-                answer: 2,
-                reading: "ស៊ីមហាន ខាំហ្គីឯ ខលល្យស៊ើ មុតសូរីចូឆាដូ ណាអូជី អាននឹនដា។",
-                translation: "សូម្បីតែសំឡេងក៏មិនចេញ ស្ថានភាពកាន់តែធ្ងន់ធ្ងរខ្លាំង ប្រើ `조차도` បន្ថែមការបញ្ជាក់ន័យឱ្យកាន់តែច្បាស់។",
-                vocabBreakdown: "심하다: ធ្ងន់ធ្ងរ | 감기: គ្រុនផ្តាសាយ | 걸리다: កើត(ជំងឺ) | 목소리: សំឡេង"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "중학교와 고등학교를 함께 부르는 말로 알맞은 것은?",
-                questionKH: "តើពាក្យដែលគេហៅរួមគ្នាសម្រាប់សាលាអនុវិទ្យាល័យ និងវិទ្យាល័យគឺអ្វី?",
-                choices: [
-                    { kr: "초등교육", kh: "បឋមសិក្សា" },
-                    { kr: "중등교육", kh: "មធ្យមសិក្សា (អនុវិទ្យាល័យ + វិទ្យាល័យ)" },
-                    { kr: "고등교육", kh: "ឧត្តមសិក្សា (សាកលវិទ្យាល័យ)" },
-                    { kr: "평생교육", kh: "ការសិក្សាពេញមួយជីវិត" }
-                ],
-                answer: 1,
-                reading: "ជុងហាក្យូ វ៉ា ខូដុងហាក្យូរឺល ហាំកេ ភូរឺនឺន ម៉ារឹន ជុងដុងខូយុក អ៊ីមីដា។",
-                translation: "중등교육 (មធ្យមសិក្សា) គឺសំដៅទៅលើកម្រិតសិក្សារបស់សាលាអនុវិទ្យាល័យ និងវិទ្យាល័យរួមគ្នា។",
-                vocabBreakdown: "함께: រួមគ្នា | 부르다: ហៅ | 중등교육: មធ្យមសិក្សា"
-            },
-            {
-                section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                questionKR: "대학교, 대학원과 같은 교육 기관을 무엇이라고 합니까?",
-                questionKH: "តើគ្រឹះស្ថានអប់រំដូចជាសាកលវិទ្យាល័យ និងថ្នាក់ក្រោយឧត្តមសិក្សា (អនុបណ្ឌិត/បណ្ឌិត) គេហៅថាអ្វី?",
-                choices: [
-                    { kr: "초등 교육 기관", kh: "គ្រឹះស្ថានបឋមសិក្សា" },
-                    { kr: "중등 교육 기관", kh: "គ្រឹះស្ថានមធ្យមសិក្សា" },
-                    { kr: "고등 교육 기관", kh: "គ្រឹះស្ថានឧត្តមសិក្សា" },
-                    { kr: "영유아 교육 기관", kh: "គ្រឹះស្ថានមត្តេយ្យសិក្សា" }
-                ],
-                answer: 2,
-                reading: "ថេហាក្យូ, ថេហាកវ៉ុនក្វា ខាថឺន ខូយុក គីហ្គានឺន ខូដុង ខូយុក គីហ្គាន អ៊ីរ៉ាគូ ហាមនីដา។",
-                translation: "សាកលវិទ្យាល័យមិនមែនហៅថា 고등학교 ទេ គឺហៅថា 고등 교육 기관 (គ្រឹះស្ថានឧត្តមសិក្សា)។",
-                vocabBreakdown: "대학교: សាកលវិទ្យាល័យ | 대학원: ថ្នាក់ក្រោយឧត្តម | 교육 기관: គ្រឹះស្ថានអប់រំ"
-            },
-
-            // Q11-Q25: Reading Comprehension (Topic: 언어생활 - ជីវិតភាសា/ការប្រើប្រាស់ភាសា)
-            {
-                section: "ការអានយល់ន័យ",
-                questionKR: "[이 글의 제목으로 가장 알맞은 것을 고르십시오.]\n\n한국어에는 존댓말과 반말이 발달해 있다. 처음 만난 사람이나 나이가 많은 사람에게는 존댓말을 사용하고, 친한 친구나 나이가 어린 사람에게는 반말을 사용한다. 올바른 언어생활을 위해서는 상황에 맞게 언어를 선택해야 한다.",
-                questionKH: "[ចូរជ្រើសរើសចំណងជើងដែលសមស្របបំផុតសម្រាប់អត្ថបទខាងក្រោម។]\n\nភាសាកូរ៉េមានការរីកចម្រើនខ្លាំងលើពាក្យគួរសម (존댓말) និងពាក្យធម្មតា (반말)។ គេប្រើពាក្យគួរសមចំពោះអ្នកដែលជួបដំបូង ឬអ្នកមានអាយុច្រើន ហើយប្រើពាក្យធម្មតាចំពោះមិត្តភក្តិជិតស្និទ្ធ ឬអ្នកមានអាយុតិចជាង។ ដើម្បីរស់នៅប្រកបដោយការប្រើប្រាស់ភាសាត្រឹមត្រូវ ត្រូវតែជ្រើសរើសភាសាឱ្យសមស្របតាមស្ថានភាពជាក់ស្តែង។",
-                choices: [
-                    { kr: "한국어의 존댓말과 반말", kh: "ពាក្យគួរសម និងពាក្យធម្មតានៃភាសាកូរ៉េ" },
-                    { kr: "한국의 교육 제도", kh: "ប្រព័ន្ធអប់រំនៅកូរ៉េ" },
-                    { kr: "외국어 공부의 필요성", kh: "ភាពចាំបាច់នៃការរៀនភាសាបរទេស" },
-                    { kr: "친구와 친해지는 방법", kh: "វិធីសាស្ត្របង្កើតភាពស្និទ្ធស្នាលជាមួយមិត្តភក្តិ" }
-                ],
-                answer: 0,
-                reading: "អត្ថបទនេះពិពណ៌នាអំពីលក្ខណៈពិសេសនៃ 존댓말 (ពាក្យគួរសម) និង 반말 (ពាក្យធម្មតា) ក្នុងជីវិតភាសា។",
-                translation: "អត្ថបទនេះផ្ដោតលើការប្រើប្រាស់ 존댓말 និង 반말 ឱ្យបានត្រឹមត្រូវតាមស្ថានភាព។",
-                vocabBreakdown: "존댓말: ពាក្យគួរសម | 반말: ពាក្យធម្មតា | 발달하다: រីកចម្រើន | 상황: ស្ថានភាព | 올바르다: ត្រឹមត្រូវ"
-            },
-            {
-                section: "ការអានយល់ន័យ",
-                questionKR: "위 글의 내용과 일치하는 것(맞는 것)은 무엇입니까?",
-                questionKH: "តើខ្លឹមសារមួយណាដែលត្រូវនឹងអត្ថបទខាងលើ?",
-                choices: [
-                    { kr: "처음 만난 사람에게 반말을 쓴다.", kh: "ប្រើពាក្យធម្មតាចំពោះអ្នកដែលជួបលើកដំបូង។" },
-                    { kr: "친한 친구에게는 항상 존댓말만 쓴다.", kh: "ប្រើតែពាក្យគួរសមជានិច្ចចំពោះមិត្តជិតស្និទ្ធ។" },
-                    { kr: "나이가 많은 사람에게 존댓말을 사용한다.", kh: "ប្រើពាក្យគួរសមចំពោះអ្នកដែលមានអាយុច្រើនជាង។" },
-                    { kr: "상황에 상관없이 반말을 쓰면 된다.", kh: "ប្រើពាក្យធម្មតាបានដោយមិនបាច់ខ្វល់ពីស្ថានភាព។" }
-                ],
-                answer: 2,
-                reading: "ណាយីកា ម៉ានហ្នឺន សារ៉ាម៉េកេ ជុនដេតម៉ារឹល សាយ៉ុងហានដា។",
-                translation: "ផ្អែកតាមអត្ថបទ គេត្រូវប្រើពាក្យគួរសម (존댓말) ចំពោះអ្នកដែលមានអាយុច្រើនជាង។",
-                vocabBreakdown: "나이: អាយុ | 많다: ច្រើន | 사용하다: ប្រើប្រាស់ | 일치하다: ដូចគ្នា/ត្រូវគ្នា"
-            },
-            {
-                section: "ការអានយល់ន័យ",
-                questionKR: "다음 글을 읽고 내용이 다른 것(틀린 것)을 고르십시오.\n\n요즘 직장인들 사이에서는 줄임말이나 신조어 사용이 늘고 있다. 이러한 언어는 소통을 빠르게 해 주지만, 세대 간의 갈등이나 의사소통 단절을 일으키기도 하므로 주의해야 한다.",
-                questionKH: "ចូរអានអត្ថបទខាងក្រោម រួចជ្រើសរើសចម្លើយដែលខុស (មិនស្របនឹងអត្ថបទ)។\n\nសព្វថ្ងៃនេះ ក្នុងចំណោមបុគ្គលិកក្រុមហ៊ុន មានការកើនឡើងនូវការប្រើប្រាស់ពាក្យកាត់ (줄임말) និងពាក្យបង្កើតថ្មី (신조어)។ ភាសាទាំងនេះជួយឱ្យការប្រាស្រ័យទាក់ទងលឿនជាងមុន ប៉ុន្តែក៏អាចបង្កជាជម្លោះរវាងជំនាន់មនុស្ស ឬការដាច់ផ្ដាច់នៃការប្រាស្រ័យទាក់ទងផងដែរ ដូច្នេះត្រូវតែប្រុងប្រយ័ត្ន។",
-                choices: [
-                    { kr: "신조어는 세대 간 갈등을 일으킬 수 있다.", kh: "ពាក្យបង្កើតថ្មីអាចបង្កជម្លោះរវាងជំនាន់មនុស្ស។" },
-                    { kr: "줄임말을 쓰면 의사소통이 항상 잘된다.", kh: "ការប្រើពាក្យកាត់ធ្វើឱ្យការប្រាស្រ័យទាក់ទងល្អជានិច្ច។" },
-                    { kr: "직장인들 사이에 신조어 사용이 증가했다.", kh: "ការប្រើពាក្យថ្មីៗបានកើនឡើងក្នុងចំណោមបុគ្គលិកក្រុមហ៊ុន។" },
-                    { kr: "새로운 언어 사용 시 주의가 필요하다.", kh: "ការប្រើប្រាស់ភាសាថ្មីៗតម្រូវឱ្យមានការប្រុងប្រយ័ត្ន។" }
-                ],
-                answer: 1,
-                reading: "ការនិយាយថាពាក្យកាត់ធ្វើឱ្យការប្រាស្រ័យទាក់ទងល្អជានិច្ចគឺខុស ព្រោះវាអាចបង្កឱ្យមានការដាច់ផ្ដាច់ការយល់ដឹង (의사소통 단절) ផងដែរ។",
-                translation: "ចម្លើយទី២ គឺខុសពីការពិតដែលអត្ថបទបានរៀបរាប់។",
-                vocabBreakdown: "줄임말: ពាក្យកាត់ | 신조어: ពាក្យបង្កើតថ្មី | 갈등: ជម្លោះ | 단절: ការកាត់ផ្ដាច់ | 주의하다: ប្រុងប្រយ័ត្ន"
-            },
-            // សំណួរទី ១៤ ដល់ ២៥ ត្រូវបានបង្កើតឡើងជាបន្តបន្ទាប់ដោយរក្សាខ្លឹមសារស្ដង់ដារ...
-            {
-                section: "ការអានយល់ន័យ",
-                questionKR: "공공장소에서 전화를 할 때 올바른 언어생활 예절은 무엇입니까?",
-                questionKH: "តើអ្វីជាមanners ត្រឹមត្រូវក្នុងការប្រើប្រាស់ភាសានៅពេលនិយាយទូរស័ព្ទនៅកន្លែងសាធារណៈ?",
-                choices: [
-                    { kr: "큰 소리로 명확하게 통화한다.", kh: "និយាយខ្លាំងៗឱ្យឮច្បាស់ល្អ។" },
-                    { kr: "낮은 목소리로 짧게 통화한다.", kh: "និយាយខ្សឹបៗតិចៗ និងនិយាយឱ្យខ្លី។" },
-                    { kr: "개인적인 비밀을 큰소리로 말한다.", kh: "និយាយរឿងអាថ៌កំបាំងផ្ទាល់ខ្លួនខ្លាំងៗ។" },
-                    { kr: "반말로 주변 사람들과 대화하며 전화한다.", kh: "ប្រើពាក្យអសុរោះមិនគួរសមនិយាយទូរស័ព្ទ។" }
-                ],
-                answer: 1,
-                reading: "ណាចឹន មុតសូរីរ៉ូ ឆាល់គេ ធុងហ្វាហានដា។",
-                translation: "ការនិយាយទូរស័ព្ទតិចៗ និងខ្លីក្នុងកន្លែងសាធារណៈ ជារបៀបរស់នៅប្រកបដោយសីលធម៌ភាសា (언어생활 예절)។",
-                vocabBreakdown: "공공장소: កន្លែងសាធារណៈ | 예절: សីលធម៌/ម Manners | 낮다: ទាប/ខ្សឹប | 통화하다: និយាយទូរស័ព្ទ"
-            }
-        ];
-
-        // Fill up dynamically to reach exactly 30 questions matching the requested KIIP structures
-        while(quizDatabase.length < 30) {
-            const currentCount = quizDatabase.length + 1;
-            if(currentCount <= 10) {
-                // Vocabulary / Grammar fillers
-                quizDatabase.push({
-                    section: "ពាក្យសព្ទ និងវេយ្យាករណ៍",
-                    questionKR: `[문항 ${currentCount}] 다음 빈칸에 알맞은 표현을 고르십시오.\n\n자녀 교육에 대한 열정은 어느 부모나 뜨겁( ).`,
-                    questionKH: `[សំណួរទី ${currentCount}] ចូរជ្រើសរើសពាក្យត្រឹមត្រូវបំពេញចន្លោះទំនេរ។\n\nទឹកចិត្តចង់ឱ្យកូនរៀនសូត្រខ្ពង់ខ្ពស់ គឺឪពុកម្តាយណាក៏តែងតែមានភាពក្លៀវក្លា ( )។`,
-                    choices: [
-                        { kr: "기 마련이다", kh: "តែងតែជាធម្មតា" },
-                        { kr: "기 조차 없다", kh: "សូម្បីតែ...ក៏គ្មាន" },
-                        { kr: "는 셈이다", kh: "ចាត់ទុកថា" },
-                        { kr: "기 고사하고", kh: "កុំថាឡើយសូម្បីតែ" }
-                    ],
-                    answer: 0,
-                    reading: "ចម្លើយគឺ -기 마련이다 ព្រោះទឹកចិត្តឪពុកម្តាយស្រឡាញ់និងចង់ឱ្យកូនរៀនសូត្រខ្ពស់ជាច្បាប់ធម្មជាតិ។",
-                    translation: "ឪពុកម្តាយតែងតែមានចិត្តចង់ឱ្យកូនទទួលបានការអប់រំល្អជារឿងធម្មតា។",
-                    vocabBreakdown: "자녀: កូនៗ | 교육: ការអប់រំ | 열정: ភាពក្លៀវក្លា/ចិត្តចង់ខ្លាំង | 부모: ឪពុកម្តាយ"
-                });
-            } else if (currentCount <= 25) {
-                // Reading fillups
-                quizDatabase.push({
-                    section: "ការអានយល់ន័យ",
-                    questionKR: `[문항 ${currentCount}] 다음 글의 중심 생각으로 알맞은 것을 고르십시오.\n\n인터넷에서 글을 쓸 때는 상대방을 배려하는 고운 말을 써야 한다. 눈에 보이지 않는다고 비속어나 악플을 쓰면 상대방에게 큰 상처를 주기 마련이다. 올바른 네티즌 언어생활이 필요한 때이다.`,
-                    questionKH: `[សំណួរទី ${currentCount}] ចូរជ្រើសរើសគំនិតសំខាន់នៃអត្ថបទខាងក្រោម។\n\nពេលសរសេរអត្ថបទនៅលើអ៊ីនធឺណិត ត្រូវតែប្រើពាក្យពីរោះៗដែលគិតគូរដល់អ្នកដទៃ។ ការប្រើពាក្យអសុរោះ ឬខំមិនមិនល្អដោយគ្រាន់តែមើលមិនឃើញមុខគ្នា គឺតែងតែបង្ករបួសស្នាមផ្លូវចិត្តធំធេងដល់អ្នកដទៃ។ វាជាពេលដែលត្រូវមានជីវិតភាសាស៊ីវិល័យលើអ៊ីនធឺណិត។`,
-                    choices: [
-                        { kr: "인터넷에서 악플을 쓰면 안 된다.", kh: "មិនត្រូវសរសេរខំមិនមិនល្អនៅលើអ៊ីនធឺណិតឡើយ។" },
-                        { kr: "온라인에서도 배려하는 고운 말을 사용해야 한다.", kh: "ត្រូវតែប្រើប្រាស់ពាក្យពីរោះៗនិងគិតគូរដល់អ្នកដទៃទោះជាតាមអនឡាញក៏ដោយ។" },
-                        { kr: "컴퓨터 교육을 조기에 실시해야 한다.", kh: "ត្រូវតែបណ្តុះបណ្តាលការអប់រំកុំព្យូទ័រតាំងពីក្មេង។" },
-                        { kr: "인터넷 사용 시간을 줄여야 한다.", kh: "ត្រូវតែកាត់បន្ថយពេលវេលាប្រើប្រាស់អ៊ីនធឺណិត។" }
-                    ],
-                    answer: 1,
-                    reading: "អត្ថបទចង់ឱ្យយើងប្រើប្រាស់ភាសាគួរសមនិងយោគយល់គ្នានៅលើបណ្តាញសង្គម។",
-                    translation: "គំនិតស្នូលគឺការប្រើប្រាស់ពាក្យសមរម្យយោគយល់គ្នានៅលើអនឡាញ (배려하는 고운 말 사용)។",
-                    vocabBreakdown: "상대방: ភាគីម្ខាងទៀត | 배려하다: យោគយល់គិតគូរ | 고운 말: ពាក្យពីរោះ | 악플: ខំមិនអាក្រក់"
-                });
-            } else {
-                // Q26-Q30: Culture & Society Knowledge (Topic: 평생 교육 - ការសិក្សាពេញមួយជីវិត page 154)
-                quizDatabase.push({
-                    section: "វប្បធម៌ និងចំណេះដឹងសង្គម",
-                    questionKR: `[문항 ${currentCount}] 한국의 '평생교육' 제도에 대한 설명으로 옳은 것은 무엇입니까?`,
-                    questionKH: `[សំណួរទី ${currentCount}] តើការរៀបរាប់មួយណាដែលត្រឹមត្រូវអំពីប្រព័ន្ធ 'ការសិក្សាពេញមួយជីវិត' (평생교육) នៅប្រទេសកូរ៉េ?`,
-                    choices: [
-                        { kr: "어린이들만 참여할 수 있는 교육이다.", kh: "ជាការអប់រំដែលអាចចូលរួមបានតែសម្រាប់កុមារតូចៗប៉ុណ្ណោះ។" },
-                        { kr: "나이와 상관없이 평생 동안 배우는 교육이다.", kh: "ជាការអប់រំសិក្សាពេញមួយជីវិតដោយមិនប្រកាន់អាយុឡើយ (ដូចជាសាលារៀនសហគមន៍/កម្មវិធី KIIP)" },
-                        { kr: "학교를 졸업하면 더 이상 배울 수 없다.", kh: "នៅពេលបញ្ចប់ការសិក្សានៅសាលា គឺមិនអាចរៀនសូត្របានទៀតទេ។" },
-                        { kr: "외국인은 절대 신청할 수 없는 프로그램이다.", kh: "ជាកម្មវិធីដែលជនបរទេសដាច់ខាតមិនអាចដាក់ពាក្យរៀនបានឡើយ។" }
-                    ],
-                    answer: 1,
-                    reading: "ណាអ៊ីវ៉ា សាំងហ្គានអបស៊ី ព្យង់សេង ដុងអាន បេអ៊ូនឺន ខូយុកអ៊ីដា។",
-                    translation: "평생 교육 (Lifelong Education) គឺសំដៅលើការអប់រំដែលអនុញ្ញាតឱ្យប្រជាពលរដ្ឋគ្រប់រូបរៀនសូត្រអ្វីដែលថ្មីៗពេញមួយជីវិតដោយមិនគិតពីអាយុ ដូចជាថ្នាក់រៀនកុំព្យូទ័រ ចម្អិនអាហារ និងកម្មវិធីសង្គមរមណីយកម្ម (KIIP) នេះឯង។",
-                    vocabBreakdown: "평생교육: ការសិក្សាពេញមួយជីវិត | 상관없이: ដោយមិនខ្វល់ពី/ដោយមិនប្រកាន់ | 배우다: រៀនសូត្រ"
-                });
-            }
+          `;
+        } else {
+          readingWrap.classList.add('hidden-el');
+          readingWrap.innerHTML = '';
         }
 
-        // Quiz Manager Engine Class Object 
-        class QuizManagerEngine {
-            constructor(data) {
-                this.database = data;
-                this.currentIndex = 0;
-                this.score = 0;
-                this.userAnswers = [];
-                this.powerUpUsed = { transQ: false, elimination5050: false, transChoices: false };
-                this.isAnswered = false;
-                this.isPlayingTTS = false;
-                this.currentUtterance = null;
-                this.stats = { correct: 0, wrong: 0, hints: 0 };
-                this.isReviewMode = false;
-            }
+        document.getElementById('speakQuestionKo').onclick = () => window.smartSpeak(q.question, 'ko-KR');
+        document.getElementById('speakQuestionKm').onclick = () => window.smartSpeak(q.questionKm || '', 'km-KH');
 
-            init() {
-                this.currentIndex = 0;
-                this.score = 0;
-                this.userAnswers = [];
-                this.isReviewMode = false;
-                document.getElementById("results-screen").classList.add("hidden");
-                this.resetPowerUpsForQuestion();
-                this.renderQuestion();
-            }
+        document.getElementById('hintQuestionBtn').onclick = () => this.showQuestionTranslation();
+        document.getElementById('hint5050Btn').onclick = () => this.use5050();
+        document.getElementById('hintAnswersBtn').onclick = () => this.showAnswerTranslations();
 
-            resetPowerUpsForQuestion() {
-                this.powerUpUsed = { transQ: false, elimination5050: false, transChoices: false };
-                // Reset power-up styles
-                document.getElementById("powerup-trans-q").className = "bg-[#161B2E] border border-gray-700 hover:border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 transition text-gray-300";
-                document.getElementById("powerup-5050").className = "bg-[#161B2E] border border-gray-700 hover:border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 transition text-gray-300";
-                document.getElementById("powerup-trans-choices").className = "bg-[#161B2E] border border-gray-700 hover:border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 transition text-gray-300";
-                
-                document.getElementById("question-kh").classList.add("hidden");
-            }
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn rounded-2xl p-4 text-left';
+          btn.dataset.index = idx;
+          btn.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1">
+                <div class="font-semibold">${idx + 1}. ${opt.ko}</div>
+                <div class="answer-km muted mt-2 hidden-el">${opt.km}</div>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button class="mini-btn" onclick="event.stopPropagation(); window.smartSpeak(${JSON.stringify(opt.ko)}, 'ko-KR')">🔊</button>
+                <button class="mini-btn" onclick="event.stopPropagation(); window.smartSpeak(${JSON.stringify(opt.km)}, 'km-KH')">KM</button>
+              </div>
+            </div>
+          `;
+          btn.onclick = () => this.selectOption(idx);
+          optionsContainer.appendChild(btn);
+        });
+      },
 
-            renderQuestion() {
-                this.isAnswered = false;
-                this.stopTTS();
+      selectOption(index) {
+        if (this.answered) return;
+        this.selectedAnswer = index;
+        [...document.querySelectorAll('.option-btn')].forEach(btn => {
+          btn.classList.remove('ring-2','ring-yellow-400');
+        });
+        const target = document.querySelector(`.option-btn[data-index="${index}"]`);
+        if (target) target.classList.add('ring-2','ring-yellow-400');
+      },
 
-                const q = this.database[this.currentIndex];
-                
-                // Set text data
-                document.getElementById("current-q-num").innerText = this.currentIndex + 1;
-                document.getElementById("question-section").innerText = q.section;
-                document.getElementById("question-kr").innerText = q.questionKR;
-                document.getElementById("question-kh").innerText = q.questionKH;
-                
-                // Update Progress bar
-                const progressPercent = ((this.currentIndex) / this.database.length) * 100;
-                document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+      check() {
+        if (this.selectedAnswer === null || this.answered) return;
+        const q = quizData[this.currentIndex];
+        this.answered = true;
+        const isCorrect = this.selectedAnswer === q.answer;
+        if (isCorrect) this.score++;
 
-                // Render choices options
-                const choicesContainer = document.getElementById("choices-container");
-                choicesContainer.innerHTML = "";
+        const buttons = [...document.querySelectorAll('.option-btn')];
+        buttons.forEach(btn => {
+          const idx = Number(btn.dataset.index);
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add('correct');
+          if (idx === this.selectedAnswer && idx !== q.answer) btn.classList.add('incorrect');
+        });
 
-                q.choices.forEach((choice, index) => {
-                    const btn = document.createElement("button");
-                    btn.id = `choice-${index}`;
-                    btn.onclick = () => this.selectChoice(index);
-                    btn.className = "w-full text-left bg-[#0A0E1A] border border-gray-800 hover:border-gray-600 rounded-xl p-3.5 flex flex-col space-y-1 transition active:scale-[0.99]";
-                    
-                    btn.innerHTML = `
-                        <div class="flex items-center space-x-3">
-                            <span class="w-6 h-6 rounded-full bg-gray-800 text-xs font-bold flex items-center justify-center text-gray-400 shrink-0 select-num">${index + 1}</span>
-                            <span class="text-sm font-medium text-white text-kr-lbl">${choice.kr}</span>
-                        </div>
-                        <span id="choice-trans-${index}" class="text-xs text-[#94A3B8] pl-9 hidden choice-kh-lbl">${choice.kh}</span>
-                    `;
-                    choicesContainer.appendChild(btn);
-                });
+        this.answers.push({
+          qid: q.id,
+          selected: this.selectedAnswer,
+          correct: q.answer,
+          isCorrect
+        });
 
-                // Hide feedback
-                document.getElementById("feedback-panel").classList.add("hidden");
-                
-                // Adjust primary button text
-                document.getElementById("action-btn").innerHTML = `<span>ពិនិត្យចម្លើយ</span>`;
-                
-                if (this.isReviewMode) {
-                    this.revealCorrectAnswerStyle();
-                }
-            }
+        document.getElementById('scoreDisplay').innerText = this.score;
+        document.getElementById('questionRomanized').classList.remove('hidden-el');
+        document.getElementById('questionKhmer').classList.remove('hidden-el');
+        const pk = document.getElementById('passageKm');
+        if (pk) pk.classList.remove('hidden-el');
+        [...document.querySelectorAll('.answer-km')].forEach(el => el.classList.remove('hidden-el'));
 
-            selectChoice(index) {
-                if (this.isAnswered || this.isReviewMode) return;
-                
-                // Reset all button outlines
-                const q = this.database[this.currentIndex];
-                q.choices.forEach((_, i) => {
-                    document.getElementById(`choice-${i}`).classList.remove("border-[#FFC107]", "bg-[#161B2E]");
-                    document.getElementById(`choice-${i}`).classList.add("border-gray-800");
-                });
+        document.getElementById('resultStatus').innerHTML = isCorrect
+          ? '<span style="color:#10B981">✅ ត្រឹមត្រូវ</span>'
+          : '<span style="color:#EF4444">❌ មិនត្រឹមត្រូវ</span>';
 
-                // Highlight selected
-                const selectedBtn = document.getElementById(`choice-${index}`);
-                selectedBtn.classList.remove("border-gray-800");
-                selectedBtn.classList.add("border-[#FFC107]", "bg-[#161B2E]");
-                
-                this.selectedAnswerIndex = index;
-            }
+        document.getElementById('explanationKo').innerText = q.explanationKo;
+        document.getElementById('explanationKm').innerText = q.explanationKm;
+        const vocabBox = document.getElementById('vocabBreakdown');
+        vocabBox.innerHTML = '<h4 class="font-semibold mb-2">ពន្យល់ពាក្យសព្ទ</h4>' + q.vocab.map(item => `
+          <div class="bg-slate-900/60 border border-slate-700 rounded-xl p-3 flex items-start justify-between gap-3">
+            <div>
+              <div class="font-medium">${item[0]}</div>
+              <div class="muted">${item[1]}</div>
+            </div>
+            <button class="speaker-btn" onclick="window.smartSpeak(${JSON.stringify(item[0])}, 'ko-KR')">🔊</button>
+          </div>
+        `).join('');
 
-            usePowerUp(type) {
-                if (this.isAnswered || this.isReviewMode) return;
+        document.getElementById('explanationWrap').classList.remove('hidden-el');
+        document.getElementById('checkBtn').classList.add('hidden-el');
+        document.getElementById('nextBtn').classList.remove('hidden-el');
+      },
 
-                if (type === 'transQ' && !this.powerUpUsed.transQ) {
-                    this.powerUpUsed.transQ = true;
-                    this.stats.hints++;
-                    document.getElementById("question-kh").classList.remove("hidden");
-                    document.getElementById("powerup-trans-q").className = "bg-yellow-900/20 border border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 text-[#FFC107]";
-                } 
-                else if (type === 'transChoices' && !this.powerUpUsed.transChoices) {
-                    this.powerUpUsed.transChoices = true;
-                    this.stats.hints++;
-                    const q = this.database[this.currentIndex];
-                    q.choices.forEach((_, i) => {
-                        document.getElementById(`choice-trans-${i}`).classList.remove("hidden");
-                    });
-                    document.getElementById("powerup-trans-choices").className = "bg-yellow-900/20 border border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 text-[#FFC107]";
-                } 
-                else if (type === '5050' && !this.powerUpUsed.elimination5050) {
-                    this.powerUpUsed.elimination5050 = true;
-                    this.stats.hints++;
-                    const q = this.database[this.currentIndex];
-                    let wrongCount = 0;
-                    
-                    // Eliminate two wrong answers
-                    q.choices.forEach((_, i) => {
-                        if (i !== q.answer && wrongCount < 2) {
-                            document.getElementById(`choice-${i}`).style.opacity = "0.25";
-                            document.getElementById(`choice-${i}`).pointerEvents = "none";
-                            wrongCount++;
-                        }
-                    });
-                    document.getElementById("powerup-5050").className = "bg-yellow-900/20 border border-[#FFC107] text-xs py-2 px-1 rounded-xl flex flex-col items-center justify-center space-y-1 text-[#FFC107]";
-                }
-            }
-
-            handleAction() {
-                if (this.isReviewMode) {
-                    this.nextQuestion();
-                    return;
-                }
-
-                if (!this.isAnswered) {
-                    if (this.selectedAnswerIndex === undefined) {
-                        alert("សូមជ្រើសរើសចម្លើយមួយសិន!");
-                        return;
-                    }
-                    this.checkAnswer();
-                } else {
-                    this.nextQuestion();
-                }
-            }
-
-            checkAnswer() {
-                this.isAnswered = true;
-                const q = this.database[this.currentIndex];
-                const isCorrect = this.selectedAnswerIndex === q.answer;
-
-                this.userAnswers.push(this.selectedAnswerIndex);
-
-                // Reveal translations automatically (Smart Reveal specification)
-                document.getElementById("question-kh").classList.remove("hidden");
-                q.choices.forEach((_, i) => {
-                    document.getElementById(`choice-trans-${i}`).classList.remove("hidden");
-                });
-
-                // Paint choice outcomes
-                const selectedBtn = document.getElementById(`choice-${this.selectedAnswerIndex}`);
-                const correctBtn = document.getElementById(`choice-${q.answer}`);
-
-                if (isCorrect) {
-                    this.score += 3.33; // To sum up close to 100
-                    this.stats.correct++;
-                    selectedBtn.classList.remove("border-[#FFC107]", "bg-[#161B2E]");
-                    selectedBtn.classList.add("border-[#10B981]", "bg-[#10B981]/10");
-                    selectedBtn.querySelector('.select-num').className = "w-6 h-6 rounded-full bg-[#10B981] text-xs font-bold flex items-center justify-center text-white shrink-0";
-                } else {
-                    this.stats.wrong++;
-                    selectedBtn.classList.remove("border-[#FFC107]", "bg-[#161B2E]");
-                    selectedBtn.classList.add("border-[#EF4444]", "bg-[#EF4444]/10");
-                    selectedBtn.querySelector('.select-num').className = "w-6 h-6 rounded-full bg-[#EF4444] text-xs font-bold flex items-center justify-center text-white shrink-0";
-
-                    correctBtn.classList.add("border-[#10B981]", "bg-[#10B981]/5");
-                    correctBtn.querySelector('.select-num').className = "w-6 h-6 rounded-full bg-[#10B981] text-xs font-bold flex items-center justify-center text-white shrink-0";
-                }
-
-                // Setup feedback explanation box
-                const feedbackPanel = document.getElementById("feedback-panel");
-                const feedbackIcon = document.getElementById("feedback-icon");
-                const feedbackTitle = document.getElementById("feedback-title");
-                
-                feedbackPanel.classList.remove("hidden");
-                if (isCorrect) {
-                    feedbackTitle.innerText = "ចម្លើយត្រឹមត្រូវ! Excellent.";
-                    feedbackTitle.className = "text-sm font-bold text-[#10B981]";
-                    feedbackIcon.innerText = "✅";
-                } else {
-                    feedbackTitle.innerText = `មិនត្រឹមត្រូវទេ! ចម្លើយពិតគឺលេខ ${q.answer + 1}`;
-                    feedbackTitle.className = "text-sm font-bold text-[#EF4444]";
-                    feedbackIcon.innerText = "❌";
-                }
-
-                document.getElementById("explain-reading").innerText = q.reading;
-                document.getElementById("explain-translation").innerText = q.translation;
-                document.getElementById("explain-vocab-box").innerText = q.vocabBreakdown;
-
-                // Adjust action button to forward next question
-                if(this.currentIndex === this.database.length - 1) {
-                    document.getElementById("action-btn").innerHTML = `<span>មើលលទ្ធផលសរុប</span>`;
-                } else {
-                    document.getElementById("action-btn").innerHTML = `<span>សំណួរទៅមុខទៀត ➔</span>`;
-                }
-            }
-
-            revealCorrectAnswerStyle() {
-                const q = this.database[this.currentIndex];
-                const userAns = this.userAnswers[this.currentIndex];
-                
-                document.getElementById("question-kh").classList.remove("hidden");
-                q.choices.forEach((_, i) => {
-                    document.getElementById(`choice-trans-${i}`).classList.remove("hidden");
-                });
-
-                const correctBtn = document.getElementById(`choice-${q.answer}`);
-                correctBtn.classList.add("border-[#10B981]", "bg-[#10B981]/10");
-                
-                if (userAns !== q.answer) {
-                    const wrongBtn = document.getElementById(`choice-${userAns}`);
-                    if(wrongBtn) wrongBtn.classList.add("border-[#EF4444]", "bg-[#EF4444]/10");
-                }
-
-                // Show full breakdown
-                document.getElementById("feedback-panel").classList.remove("hidden");
-                document.getElementById("explain-reading").innerText = q.reading;
-                document.getElementById("explain-translation").innerText = q.translation;
-                document.getElementById("explain-vocab-box").innerText = q.vocabBreakdown;
-
-                if(this.currentIndex === this.database.length - 1) {
-                    document.getElementById("action-btn").innerHTML = `<span>បញ្ចប់ការពិនិត្យ</span>`;
-                } else {
-                    document.getElementById("action-btn").innerHTML = `<span>សំណួរទៅមុខទៀត ➔</span>`;
-                }
-            }
-
-            nextQuestion() {
-                if (this.isReviewMode) {
-                    if (this.currentIndex < this.database.length - 1) {
-                        this.currentIndex++;
-                        this.renderQuestion();
-                    } else {
-                        // End Review
-                        document.getElementById("results-screen").classList.remove("hidden");
-                    }
-                    return;
-                }
-
-                if (this.currentIndex < this.database.length - 1) {
-                    this.currentIndex++;
-                    this.selectedAnswerIndex = undefined;
-                    this.resetPowerUpsForQuestion();
-                    this.renderQuestion();
-                } else {
-                    this.showFinalResultsSummary();
-                }
-            }
-
-            showFinalResultsSummary() {
-                this.stopTTS();
-                document.getElementById("results-screen").classList.remove("hidden");
-                
-                const displayScore = Math.min(100, Math.round(this.score));
-                document.getElementById("final-score").innerText = displayScore;
-                
-                document.getElementById("stat-correct").innerText = this.stats.correct;
-                document.getElementById("stat-wrong").innerText = this.stats.wrong;
-                document.getElementById("stat-[#FFC107]").innerText = this.stats.hints;
-
-                let comment = "";
-                if(displayScore >= 85) comment = "🚀 អស្ចារ្យណាស់! សមត្ថភាពរបស់អ្នកល្អឥតខ្ចោះក្នុងការត្រៀមប្រឡង 중간평가!";
-                else if(displayScore >= 60) comment = "👍 ល្អបង្គួរ! អ្នកយល់ដឹងច្រើនពីប្រព័ន្ធអប់រំកូរ៉េ និងវេយ្យាករណ៍ស្នូល។";
-                else comment = "📚 គួរព្យាយាមរំលឹកបន្ថែមទៀតពីពាក្យគន្លឹះ និងទម្រង់ប្រព័ន្ធសិក្សា ៦-៣-៣-៤ ឡើងវិញណា!";
-
-                document.getElementById("score-comment").innerText = comment;
-            }
-
-            startReviewMode() {
-                this.isReviewMode = true;
-                this.currentIndex = 0;
-                document.getElementById("results-screen").classList.add("hidden");
-                this.renderQuestion();
-            }
-
-            toggleTTS() {
-                if (this.isPlayingTTS) {
-                    this.stopTTS();
-                } else {
-                    this.playTTS();
-                }
-            }
-
-            playTTS() {
-                const q = this.database[this.currentIndex];
-                // Compile read text combining Korean and helper context translation
-                let textToRead = q.questionKR;
-                
-                if ('speechSynthesis' in window) {
-                    this.isPlayingTTS = true;
-                    document.getElementById("tts-icon").innerText = "⏸";
-                    
-                    // Primary setup utilizing standard Web Speech Synthesis Web APIs
-                    this.currentUtterance = new SpeechSynthesisUtterance(textToRead);
-                    this.currentUtterance.lang = 'ko-KR'; // Prioritize natural high quality native Korean speech layout
-                    this.currentUtterance.rate = 0.85; // slightly slower for better pedagogical tracking
-
-                    this.currentUtterance.onend = () => {
-                        this.stopTTS();
-                    };
-                    this.currentUtterance.onerror = () => {
-                        this.stopTTS();
-                    };
-
-                    window.speechSynthesis.speak(this.currentUtterance);
-                } else {
-                    alert("TTS Sound service is not supported on your current device browser client.");
-                }
-            }
-
-            stopTTS() {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                }
-                this.isPlayingTTS = false;
-                document.getElementById("tts-icon").innerText = "🔈";
-            }
+      next() {
+        if (!this.answered) return;
+        this.currentIndex++;
+        if (this.currentIndex >= quizData.length) {
+          this.showResult();
+        } else {
+          this.render();
         }
+      },
 
-        // Global Orchestration Initialization 
-        const quizManager = new QuizManagerEngine(quizDatabase);
-        window.onload = () => {
-            quizManager.init();
-        };
-    </script>
+      showQuestionTranslation() {
+        this.questionTranslated = true;
+        document.getElementById('questionKhmer').classList.remove('hidden-el');
+        const pk = document.getElementById('passageKm');
+        if (pk) pk.classList.remove('hidden-el');
+      },
+
+      showAnswerTranslations() {
+        this.answersTranslated = true;
+        [...document.querySelectorAll('.answer-km')].forEach(el => el.classList.remove('hidden-el'));
+      },
+
+      use5050() {
+        if (this.fiftyUsed || this.answered) return;
+        this.fiftyUsed = true;
+        const q = quizData[this.currentIndex];
+        const wrongIndexes = q.options.map((_, i) => i).filter(i => i !== q.answer);
+        const shuffled = wrongIndexes.sort(() => Math.random() - 0.5);
+        const toHide = shuffled.slice(0, 2);
+        toHide.forEach(idx => {
+          const btn = document.querySelector(`.option-btn[data-index="${idx}"]`);
+          if (btn) btn.classList.add('hidden-el');
+        });
+      },
+
+      showResult() {
+        document.getElementById('quizScreen').classList.add('hidden-el');
+        document.getElementById('resultScreen').classList.remove('hidden-el');
+        document.getElementById('finalScore').innerText = this.score;
+        let msg = '';
+        if (this.score >= 27) msg = 'ល្អខ្លាំងណាស់! អ្នកយល់មេរៀននេះបានយ៉ាងរឹងមាំ។';
+        else if (this.score >= 21) msg = 'ល្អណាស់! អ្នកមានមូលដ្ឋានល្អ ហើយគួររំលឹកចំណុចតូចៗបន្ថែម។';
+        else if (this.score >= 15) msg = 'បានល្អមធ្យម។ សូមពិនិត្យឡើងវិញ grammar -조차 និង -기 마련이다 ព្រមទាំងផ្នែកអាន។';
+        else msg = 'សូមរៀនឡើងវិញម្តងទៀត។ ចាប់ផ្ដើមពីពាក្យសព្ទ រួចអនុវត្តការអាន និងវប្បធម៌។';
+        document.getElementById('finalMessage').innerText = msg;
+      },
+
+      review() {
+        const container = document.getElementById('reviewContainer');
+        container.classList.remove('hidden-el');
+        container.innerHTML = quizData.map((q, i) => {
+          const user = this.answers.find(a => a.qid === q.id);
+          const selectedText = user ? q.options[user.selected]?.ko : 'មិនបានជ្រើស';
+          const correctText = q.options[q.answer].ko;
+          const status = user && user.isCorrect
+            ? '<span style="color:#10B981">✅ ត្រឹមត្រូវ</span>'
+            : '<span style="color:#EF4444">❌ មិនត្រឹមត្រូវ</span>';
+          return `
+            <div class="review-item rounded-2xl p-4 card">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex-1">
+                  <div class="text-yellow-400 font-bold mb-2">Q${i+1}. ${q.section}</div>
+                  ${q.passage ? `<div class="reading-box rounded-xl p-3 mb-3"><div class="font-semibold mb-1">지문</div><div>${q.passage}</div><div class="muted mt-2">${q.passageKm || ''}</div></div>` : ''}
+                  <div class="font-semibold">${q.question}</div>
+                  <div class="muted mt-1">${q.questionKm || ''}</div>
+                  <div class="mt-3">${status}</div>
+                  <div class="mt-2">ជម្រើសរបស់អ្នក: <span class="text-red-300">${selectedText}</span></div>
+                  <div>ចម្លើយត្រូវ: <span class="text-green-300">${correctText}</span></div>
+                  <div class="mt-3 text-sm">${q.explanationKo}</div>
+                  <div class="muted mt-1 text-sm">${q.explanationKm}</div>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <button class="speaker-btn" onclick="window.smartSpeak(${JSON.stringify(q.question)}, 'ko-KR')">🔊 Q</button>
+                  <button class="speaker-btn" onclick="window.smartSpeak(${JSON.stringify(q.questionKm || '')}, 'km-KH')">🔊 KM</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      restart() {
+        this.currentIndex = 0;
+        this.score = 0;
+        this.selectedAnswer = null;
+        this.answered = false;
+        this.answers = [];
+        document.getElementById('reviewContainer').classList.add('hidden-el');
+        document.getElementById('reviewContainer').innerHTML = '';
+        document.getElementById('resultScreen').classList.add('hidden-el');
+        document.getElementById('startScreen').classList.remove('hidden-el');
+      }
+    };
+
+    document.getElementById('checkBtn').addEventListener('click', () => quizManager.check());
+    document.getElementById('nextBtn').addEventListener('click', () => quizManager.next());
+
+    window.quizManager = quizManager;
+    document.getElementById('lessonPath').innerText = appMeta.autoPath();
+  </script>
 </body>
 </html>
